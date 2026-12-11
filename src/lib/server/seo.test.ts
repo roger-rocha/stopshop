@@ -89,12 +89,12 @@ test("sitemap excludes drafts, noindex, opted-out and duplicate canonical pages 
   await setting(`${SEO_PAGE_PREFIX}/contato`, { ...DEFAULT_PAGE_SEO, canonical: "/localizacao" });
   const entries = await sitemap();
   const urls = entries.map((entry) => entry.url);
-  assert.ok(urls.includes("https://stopshop.com.br/blog/publicado"));
+  assert.ok(urls.includes("https://www.stopshop.com.br/blog/publicado"));
   for (const pathname of ["/blog/rascunho", "/lojas", "/sobre", "/contato"]) {
-    assert.equal(urls.includes(`https://stopshop.com.br${pathname}`), false, pathname);
+    assert.equal(urls.includes(`https://www.stopshop.com.br${pathname}`), false, pathname);
   }
   assert.equal(entries.find((entry) => entry.url.endsWith("/blog/publicado"))?.lastModified?.toString(), new Date(1_700_000_000_000).toString());
-  assert.equal(entries.find((entry) => entry.url === "https://stopshop.com.br/")?.lastModified, undefined);
+  assert.equal(entries.find((entry) => entry.url === "https://www.stopshop.com.br/")?.lastModified, undefined);
 });
 
 test("legacy invalid images on drafts, published posts and segments do not break the catalog or sitemap", async () => {
@@ -106,14 +106,14 @@ test("legacy invalid images on drafts, published posts and segments do not break
   for (const key of ["post:1", "post:2", "segment:1"]) {
     const entry = catalog.find((item) => item.key === key);
     assert.ok(entry, key);
-    assert.equal(resolvePageSeo(global, entry.settings, entry.defaults, entry.path).image, "https://stopshop.com.br/global.jpg", key);
+    assert.equal(resolvePageSeo(global, entry.settings, entry.defaults, entry.path).image, "https://www.stopshop.com.br/global.jpg", key);
     const metadata = await seo.getSeoMetadata(entry.key, entry.path, entry.defaults);
-    assert.deepEqual(metadata.openGraph?.images, [{ url: "https://stopshop.com.br/global.jpg", alt: global.defaultImageAlt }]);
+    assert.deepEqual(metadata.openGraph?.images, [{ url: "https://www.stopshop.com.br/global.jpg", alt: global.defaultImageAlt }]);
   }
   const urls = (await sitemap()).map((entry) => entry.url);
-  assert.ok(urls.includes("https://stopshop.com.br/blog/legado"));
-  assert.ok(urls.includes("https://stopshop.com.br/segmentos/moda"));
-  assert.equal(urls.includes("https://stopshop.com.br/blog/rascunho-legado"), false);
+  assert.ok(urls.includes("https://www.stopshop.com.br/blog/legado"));
+  assert.ok(urls.includes("https://www.stopshop.com.br/segmentos/moda"));
+  assert.equal(urls.includes("https://www.stopshop.com.br/blog/rascunho-legado"), false);
 });
 
 test("legal page previews use CMS metadata as their fallback", async () => {

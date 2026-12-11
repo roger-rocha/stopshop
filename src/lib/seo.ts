@@ -10,7 +10,7 @@ function isWebUrl(value: string, relative = false) {
   if (!relative && !/^https?:\/\//i.test(value)) return false;
   if (relative && !value.startsWith("/") && !/^https?:\/\//i.test(value)) return false;
   try {
-    const url = new URL(value, "https://stopshop.com.br");
+    const url = new URL(value, "https://www.stopshop.com.br");
     return ["https:", "http:"].includes(url.protocol) && !url.username && !url.password && !url.hash;
   } catch {
     return false;
@@ -68,7 +68,7 @@ export type SeoEntry = {
 
 export const DEFAULT_SEO_SETTINGS: SeoSettings = {
   siteName: "Stop Shop",
-  siteUrl: "https://stopshop.com.br",
+  siteUrl: "https://www.stopshop.com.br",
   defaultTitle: "Stop Shop — Shopping de Moda em Brusque, SC | 160+ Marcas",
   titleTemplate: "%s | Stop Shop",
   defaultDescription: "Mais de 160 marcas de moda em um só lugar. Moda e variedade para toda a família. Visite o Stop Shop em Brusque, SC.",

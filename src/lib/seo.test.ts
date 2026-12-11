@@ -18,7 +18,7 @@ test("the home title and description inherit global settings without repeating t
   const home = resolvePageSeo(settings, DEFAULT_PAGE_SEO, defaults, "/");
   assert.equal(home.title, settings.defaultTitle);
   assert.equal(home.description, settings.defaultDescription);
-  assert.equal(home.canonical, "https://stopshop.com.br/");
+  assert.equal(home.canonical, "https://www.stopshop.com.br/");
   assert.equal(resolvePageSeo(settings, { ...DEFAULT_PAGE_SEO, title: "Um título exclusivo" }, defaults, "/").title, "Um título exclusivo");
 });
 
@@ -27,7 +27,7 @@ test("blank page fields follow the page content, then the global defaults", () =
   const page = resolvePageSeo(settings, DEFAULT_PAGE_SEO, defaults, "/lojas");
   assert.equal(page.title, "Lojas | Stop Shop");
   assert.equal(page.description, defaults.description);
-  assert.equal(page.image, "https://stopshop.com.br/social.jpg");
+  assert.equal(page.image, "https://www.stopshop.com.br/social.jpg");
   assert.equal(page.imageAlt, "Fachada do shopping");
   assert.equal(resolvePageSeo(settings, DEFAULT_PAGE_SEO, { title: "", description: "" }, "/lojas").description, settings.defaultDescription);
   assert.equal(formatSeoTitle("", settings), settings.defaultTitle);
@@ -41,13 +41,13 @@ test("page overrides produce matching absolute titles, canonical links and socia
     description: "Conheça a coleção.",
     image: "/colecao.jpg",
     imageAlt: "Coleção de verão",
-    canonical: "https://stopshop.com.br/colecao",
+    canonical: "https://www.stopshop.com.br/colecao",
   };
   const metadata = buildSeoMetadata(DEFAULT_SEO_SETTINGS, page, defaults, "/blog/colecao", {
     openGraph: { type: "article", publishedTime: "2026-11-04" },
   });
   assert.deepEqual(metadata.title, { absolute: "Moda nova | Stop Shop" });
-  assert.deepEqual(metadata.alternates, { canonical: "https://stopshop.com.br/colecao" });
+  assert.deepEqual(metadata.alternates, { canonical: "https://www.stopshop.com.br/colecao" });
   assert.deepEqual(metadata.robots, { index: true, follow: true });
   assert.deepEqual(metadata.openGraph, {
     type: "article",
@@ -56,22 +56,22 @@ test("page overrides produce matching absolute titles, canonical links and socia
     siteName: "Stop Shop",
     title: "Moda nova | Stop Shop",
     description: "Conheça a coleção.",
-    url: "https://stopshop.com.br/colecao",
-    images: [{ url: "https://stopshop.com.br/colecao.jpg", alt: "Coleção de verão" }],
+    url: "https://www.stopshop.com.br/colecao",
+    images: [{ url: "https://www.stopshop.com.br/colecao.jpg", alt: "Coleção de verão" }],
   });
   assert.deepEqual(metadata.twitter, {
     card: "summary_large_image",
     title: "Moda nova | Stop Shop",
     description: "Conheça a coleção.",
-    images: [{ url: "https://stopshop.com.br/colecao.jpg", alt: "Coleção de verão" }],
+    images: [{ url: "https://www.stopshop.com.br/colecao.jpg", alt: "Coleção de verão" }],
   });
 });
 
 test("post images take priority over global images and can be replaced individually", () => {
   const settings = { ...DEFAULT_SEO_SETTINGS, defaultImage: "/global.jpg" };
   const post = { ...defaults, image: "/post.jpg" };
-  assert.equal(resolvePageSeo(settings, DEFAULT_PAGE_SEO, post, "/blog/post").image, "https://stopshop.com.br/post.jpg");
-  assert.equal(resolvePageSeo(settings, { ...DEFAULT_PAGE_SEO, image: "/override.jpg" }, post, "/blog/post").image, "https://stopshop.com.br/override.jpg");
+  assert.equal(resolvePageSeo(settings, DEFAULT_PAGE_SEO, post, "/blog/post").image, "https://www.stopshop.com.br/post.jpg");
+  assert.equal(resolvePageSeo(settings, { ...DEFAULT_PAGE_SEO, image: "/override.jpg" }, post, "/blog/post").image, "https://www.stopshop.com.br/override.jpg");
   assert.deepEqual(buildSeoMetadata(DEFAULT_SEO_SETTINGS, DEFAULT_PAGE_SEO, defaults, "/lojas").twitter, {
     card: "summary", title: "Lojas | Stop Shop", description: defaults.description, images: [],
   });
@@ -82,10 +82,10 @@ test("invalid legacy content images safely fall back to the global image or an i
   for (const image of ["https://", "javascript:alert(1)", "//external.example/photo.jpg", "invalid photo.jpg"]) {
     const content = { ...defaults, image };
     const resolved = resolvePageSeo(settings, DEFAULT_PAGE_SEO, content, "/blog/legado");
-    assert.equal(resolved.image, "https://stopshop.com.br/global.jpg", image);
+    assert.equal(resolved.image, "https://www.stopshop.com.br/global.jpg", image);
     assert.equal(resolved.imageAlt, settings.defaultImageAlt, image);
     assert.deepEqual(buildSeoMetadata(settings, DEFAULT_PAGE_SEO, content, "/blog/legado").openGraph?.images, [
-      { url: "https://stopshop.com.br/global.jpg", alt: "Fachada do shopping" },
+      { url: "https://www.stopshop.com.br/global.jpg", alt: "Fachada do shopping" },
     ]);
     const withoutImage = buildSeoMetadata(DEFAULT_SEO_SETTINGS, DEFAULT_PAGE_SEO, content, "/blog/legado");
     assert.deepEqual(withoutImage.openGraph?.images, []);
@@ -94,7 +94,7 @@ test("invalid legacy content images safely fall back to the global image or an i
     });
   }
   const override = resolvePageSeo(settings, { ...DEFAULT_PAGE_SEO, image: "/override.jpg" }, { ...defaults, image: "https://" }, "/blog/legado");
-  assert.equal(override.image, "https://stopshop.com.br/override.jpg");
+  assert.equal(override.image, "https://www.stopshop.com.br/override.jpg");
 });
 
 test("global and page noindex both override sitemap inclusion while keeping links crawlable", () => {

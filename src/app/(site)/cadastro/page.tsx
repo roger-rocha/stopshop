@@ -34,7 +34,6 @@ export default function CadastroPage() {
         description="O cadastro de clientes ajuda a tornar a experiência no Stop Shop mais prática, conectando você a novidades, campanhas e benefícios especiais."
         actions={[
           { label: "Entrar em contato", href: "/contato" },
-          { label: "Conhecer o Stop Cred", href: "/stop-cred", variant: "secondary" },
         ]}
         stats={[
           { label: "Humanizado", value: "Atendimento" },

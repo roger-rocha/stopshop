@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/session";
 import { getSitePublished } from "@/lib/server/site-visibility";
+import { legacyIdRedirect } from "@/lib/legacy-redirects";
 
 function privateResponse(response: NextResponse) {
   response.headers.set("Cache-Control", "private, no-store, max-age=0");
@@ -11,6 +12,11 @@ function privateResponse(response: NextResponse) {
 
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
+
+  const legacyDestination = legacyIdRedirect(pathname);
+  if (legacyDestination) {
+    return NextResponse.redirect(new URL(legacyDestination, req.url), 301);
+  }
 
   // The upload handler verifies admin sessions and signed Blob callbacks itself.
   if (pathname === "/admin/login" || pathname === "/api/admin/upload") {

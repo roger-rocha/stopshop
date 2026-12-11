@@ -8,13 +8,11 @@ Telefone e WhatsApp: +55 47 3255-7000.
 
 ## Páginas principais
 
-- [Lojas](https://stopshop.com.br/lojas): diretório das marcas e lojas organizadas por segmento de moda.
-- [Localização](https://stopshop.com.br/localizacao): como chegar, mapa, horários e estrutura de estacionamento.
-- [Atacado](https://stopshop.com.br/atacado): informações para compradores no atacado, lojistas multimarcas e excursões.
-- [Stop Cred](https://stopshop.com.br/stop-cred): o cartão de crédito próprio do Stop Shop e seus benefícios.
-- [Cadastro de Cliente](https://stopshop.com.br/cadastro): cadastro para receber novidades e promoções.
-- [Contato](https://stopshop.com.br/contato): canais de atendimento do Stop Shop.
+- [Lojas](https://www.stopshop.com.br/lojas): diretório das marcas e lojas organizadas por segmento de moda.
+- [Localização](https://www.stopshop.com.br/localizacao): como chegar, mapa, horários e estrutura de estacionamento.
+- [Cadastro de Cliente](https://www.stopshop.com.br/cadastro): cadastro para receber novidades e promoções.
+- [Contato](https://www.stopshop.com.br/contato): canais de atendimento do Stop Shop.
 
 ## Blog
 
-- [Notícias e novidades](https://stopshop.com.br/blog): conteúdos sobre moda, eventos e novidades das lojas do Stop Shop.
+- [Notícias e novidades](https://www.stopshop.com.br/blog): conteúdos sobre moda, eventos e novidades das lojas do Stop Shop.

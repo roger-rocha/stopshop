@@ -91,7 +91,7 @@ export function SeoImageField({ name, label, value, onChange, hint, spec, error:
 }
 
 export function SeoPreview({ title, description, url, siteName, image, imageAlt }: { title: string; description: string; url: string; siteName: string; image: string; imageAlt: string }) {
-  let hostname = "stopshop.com.br";
+  let hostname = "www.stopshop.com.br";
   let imageUrl = "";
   try { hostname = new URL(url).hostname; } catch { /* Incomplete URL while typing. */ }
   try {
