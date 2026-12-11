@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import type { ComponentType } from "react";
 import { Facebook, Instagram, Youtube } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -19,12 +19,39 @@ const socialIcons: Record<string, ComponentType<{ className?: string }>> = {
   TikTok: TikTokIcon,
 };
 
+const BEHOLD_SCRIPT_SRC = "https://w.behold.so/widget.js";
+
+function loadBeholdScript() {
+  if (document.querySelector(`script[src="${BEHOLD_SCRIPT_SRC}"]`)) return;
+  const script = document.createElement("script");
+  script.type = "module";
+  script.src = BEHOLD_SCRIPT_SRC;
+  document.head.appendChild(script);
+}
+
 export function InstagramFeed() {
+  const widgetRef = useRef<HTMLDivElement>(null);
+
+  // O widget do Behold fica no fim da página: só baixa o script quando a seção
+  // está a ~600px de entrar na tela, para não competir com o carregamento inicial.
   useEffect(() => {
-    const script = document.createElement("script");
-    script.type = "module";
-    script.src = "https://w.behold.so/widget.js";
-    document.head.appendChild(script);
+    const target = widgetRef.current;
+    if (!target) return;
+    if (typeof IntersectionObserver === "undefined") {
+      loadBeholdScript();
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          loadBeholdScript();
+        }
+      },
+      { rootMargin: "1500px 0px" }
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -49,7 +76,7 @@ export function InstagramFeed() {
           </a>
         </div>
 
-        <div className="mt-10">
+        <div ref={widgetRef} className="mt-10">
           <div data-behold-id="iXripcjGA7P5mfabqccA"></div>
         </div>
 

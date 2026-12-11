@@ -1,5 +1,3 @@
-"use client";
-
 import { AnimateOnScroll } from "@/components/motion/AnimateOnScroll";
 import { StaggerChildren, StaggerItem } from "@/components/motion/StaggerChildren";
 import { partnershipBenefits } from "@/lib/data/open-store";

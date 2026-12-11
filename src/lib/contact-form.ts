@@ -3,17 +3,10 @@ import { z } from "zod";
 /** Destino padrão das mensagens do formulário de contato (pode ser trocado via CONTACT_FORM_TO). */
 export const DEFAULT_CONTACT_FORM_RECIPIENT = "mktstopshop@gmail.com";
 
-export const contactDepartments = {
-  marketing: "Marketing",
-  atendimento: "Atendimento",
-} as const;
+import { contactDepartments } from "@/lib/contact-form-options";
 
-export type ContactDepartment = keyof typeof contactDepartments;
-
-export type ContactFormState =
-  | { status: "idle" }
-  | { status: "success" }
-  | { status: "error"; message: string };
+export { contactDepartments };
+export type { ContactDepartment, ContactFormState } from "@/lib/contact-form-options";
 
 const optionalText = (max: number) =>
   z.preprocess(

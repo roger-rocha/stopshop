@@ -8,10 +8,12 @@ import { cn } from "@/lib/utils";
 
 type GalleryStore = { name: string; photo: string; storefront: string | null; photos?: string[] };
 
-export function StoreGallery({ store, preferLogo = false, className, children }: {
+export function StoreGallery({ store, preferLogo = false, className, sizes = "(max-width: 640px) 100vw, 33vw", children }: {
   store: GalleryStore;
   preferLogo?: boolean;
   className?: string;
+  /** Largura real da miniatura, para o navegador não baixar uma imagem maior que o necessário. */
+  sizes?: string;
   children?: React.ReactNode;
 }) {
   const images = getStoreImages(store, preferLogo);
@@ -42,7 +44,7 @@ export function StoreGallery({ store, preferLogo = false, className, children }:
       {image ? (
         <>
           <button ref={trigger} type="button" onClick={() => setOpen(true)} aria-label={`Ampliar fotos de ${store.name}`} className="absolute inset-0 cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand-coral">
-            <Image src={image} alt={store.name} fill sizes="(max-width: 640px) 100vw, 33vw" className={image === store.photo ? "object-contain p-5" : "object-cover"} />
+            <Image src={image} alt={store.name} fill sizes={sizes} className={image === store.photo ? "object-contain p-5" : "object-cover"} />
             <span className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-brand-navy/85 px-2.5 py-1.5 text-xs text-white"><Expand className="h-3.5 w-3.5" aria-hidden="true" />{images.length > 1 ? `${index + 1}/${images.length}` : "Ampliar"}</span>
           </button>
           {images.length > 1 && (

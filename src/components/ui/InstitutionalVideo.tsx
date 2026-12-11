@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -9,6 +10,8 @@ interface InstitutionalVideoProps {
   poster: string;
   label?: string;
   className?: string;
+  /** `sizes` do pôster; o padrão cobre o vídeo na largura do container (max-w-7xl). */
+  posterSizes?: string;
 }
 
 export function InstitutionalVideo({
@@ -16,6 +19,7 @@ export function InstitutionalVideo({
   poster,
   label = "Assista ao vídeo institucional",
   className,
+  posterSizes = "(min-width: 1280px) 1216px, 100vw",
 }: InstitutionalVideoProps) {
   const [started, setStarted] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -32,14 +36,25 @@ export function InstitutionalVideo({
         className
       )}
     >
+      {/* Pôster otimizado (AVIF/WebP, lazy) no lugar do atributo `poster`, que
+          baixava o JPG original. Fica atrás do <video>: sem quadro carregado o
+          vídeo é transparente, e o primeiro quadro cobre o pôster ao tocar. */}
+      <Image
+        src={poster}
+        alt=""
+        fill
+        sizes={posterSizes}
+        className="object-cover"
+      />
+
       <video
         ref={videoRef}
         src={src}
-        poster={poster}
         controls={started}
-        preload="metadata"
+        // O MP4 tem ~54MB: nada é baixado até o visitante dar play.
+        preload="none"
         playsInline
-        className="h-full w-full object-cover"
+        className="relative h-full w-full object-cover"
       />
 
       {!started && (

@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { upload } from "@vercel/blob/client";
+import { prepareImageForUpload } from "@/lib/client/compress-image";
 import { ImagePlus, Loader2, X, ChevronUp, ChevronDown } from "lucide-react";
 import { ACCEPTED_FORMATS_ERROR, ACCEPTED_IMAGE_TYPES, MAX_IMAGE_BYTES, imageSpecs } from "@/lib/image-specs";
 import { ImageSpecHint } from "../_components/ImageSpecHint";
@@ -37,7 +38,8 @@ export function StorePhotosManager({ defaultPhotos, onUploadingChange, fieldErro
     try {
       for (const file of selected) {
         setProgress(0);
-        const blob = await upload(`stores/${file.name}`, file, {
+        const prepared = await prepareImageForUpload(file, imageSpecs.storePhotos);
+        const blob = await upload(`stores/${prepared.name}`, prepared, {
           access: "public",
           handleUploadUrl: "/api/admin/upload",
           onUploadProgress: ({ percentage }) => setProgress(percentage),

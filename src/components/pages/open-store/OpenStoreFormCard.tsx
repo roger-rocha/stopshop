@@ -2,7 +2,8 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { CheckCircle2, Send } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { inquiryOptions, type InquirySubject } from "@/lib/data/open-store";
@@ -74,7 +75,7 @@ export function OpenStoreFormCard() {
 
       <AnimatePresence mode="wait" initial={false}>
         {submitted ? (
-          <motion.div
+          <m.div
             key="success"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -90,9 +91,9 @@ export function OpenStoreFormCard() {
               O time comercial vai analisar as informações e entrar em contato
               pelo e-mail ou telefone informado.
             </p>
-          </motion.div>
+          </m.div>
         ) : (
-          <motion.div
+          <m.div
             key="form"
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
@@ -216,7 +217,7 @@ export function OpenStoreFormCard() {
               Enviar interesse
               <Send className="h-4 w-4" />
             </button>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </form>

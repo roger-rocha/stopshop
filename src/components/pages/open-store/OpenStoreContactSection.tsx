@@ -1,5 +1,3 @@
-"use client";
-
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { AnimateOnScroll } from "@/components/motion/AnimateOnScroll";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";

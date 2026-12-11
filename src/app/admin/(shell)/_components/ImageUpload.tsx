@@ -5,6 +5,7 @@ import Image from "next/image";
 import { upload } from "@vercel/blob/client";
 import { ImagePlus, Loader2, Upload, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { prepareImageForUpload } from "@/lib/client/compress-image";
 import { ACCEPTED_FORMATS_ERROR, ACCEPTED_IMAGE_TYPES, MAX_IMAGE_BYTES, type ImageSpec } from "@/lib/image-specs";
 import { ImageSpecHint } from "./ImageSpecHint";
 
@@ -53,7 +54,9 @@ export function ImageUpload({
     setUploadError(null);
     setProgress(0);
     try {
-      const blob = await upload(`${folder}/${file.name}`, file, {
+      // Reduz e converte para WebP antes do envio; em caso de falha segue o original.
+      const prepared = await prepareImageForUpload(file, spec);
+      const blob = await upload(`${folder}/${prepared.name}`, prepared, {
         access: "public",
         handleUploadUrl: "/api/admin/upload",
         onUploadProgress: ({ percentage }) => setProgress(percentage),

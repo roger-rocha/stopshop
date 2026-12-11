@@ -1,5 +1,3 @@
-"use client";
-
 import { StoreGallery } from "./StoreGallery";
 import { Phone, Instagram } from "lucide-react";
 import { WhatsAppIcon } from "./WhatsAppIcon";

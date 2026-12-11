@@ -1,11 +1,6 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
-
-const MotionLink = motion.create(Link);
 
 const variants = {
   primary:
@@ -29,11 +24,19 @@ interface CTAButtonProps {
   variant?: keyof typeof variants;
   size?: keyof typeof sizes;
   href?: string;
+  /** Só funciona quando o CTAButton é renderizado dentro de um Client Component. */
   onClick?: () => void;
   className?: string;
   external?: boolean;
 }
 
+/*
+ * Sem "use client": o hover/tap é feito em CSS, então o botão pode ser
+ * renderizado no servidor sem carregar o motion no bundle.
+ * O scale usa `transform` (e não a propriedade `scale` do Tailwind) porque a
+ * regra global de a/button no globals.css fica fora de @layer e vence as
+ * utilities de transition — e a lista dela inclui transform, mas não scale.
+ */
 export function CTAButton({
   children,
   variant = "primary",
@@ -44,42 +47,30 @@ export function CTAButton({
   external,
 }: CTAButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-button font-medium transition-[color,background-color,border-color,box-shadow] duration-200",
+    "inline-flex items-center justify-center gap-2 rounded-button font-medium ease-[cubic-bezier(0.16,1,0.3,1)] hover:[transform:scale(1.03)] active:[transform:scale(0.97)]",
     variants[variant],
     sizes[size],
     className
   );
 
-  const motionProps = {
-    whileHover: { scale: 1.03 },
-    whileTap: { scale: 0.97 },
-    transition: { duration: 0.25, ease: [0.16, 1, 0.3, 1] as const },
-  };
-
   if (href) {
     if (external) {
       return (
-        <motion.a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={classes}
-          {...motionProps}
-        >
+        <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
           {children}
-        </motion.a>
+        </a>
       );
     }
     return (
-      <MotionLink href={href} className={classes} {...motionProps}>
+      <Link href={href} className={classes}>
         {children}
-      </MotionLink>
+      </Link>
     );
   }
 
   return (
-    <motion.button type="button" onClick={onClick} className={classes} {...motionProps}>
+    <button type="button" onClick={onClick} className={classes}>
       {children}
-    </motion.button>
+    </button>
   );
 }

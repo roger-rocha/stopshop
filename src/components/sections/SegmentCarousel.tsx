@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { ArrowLeft, ArrowRight, ShoppingBag } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { useRef } from "react";
@@ -23,7 +23,7 @@ interface SegmentCardData {
 function SegmentCard({ name, slug, count, image }: SegmentCardData) {
   return (
     <Link href={`/segmentos/${slug}`} className="block">
-      <motion.div
+      <m.div
         whileHover={{ scale: 1.03 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         className="group relative overflow-hidden rounded-2xl"
@@ -34,7 +34,9 @@ function SegmentCard({ name, slug, count, image }: SegmentCardData) {
           alt={name}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-110"
-          sizes="(max-width: 768px) 65vw, 25vw"
+          // Largura real do card: 75% do trilho no mobile, metade a partir de sm e
+          // um terço a partir de lg, dentro do max-w-7xl (1280px) menos o padding lateral.
+          sizes="(min-width: 1280px) 392px, (min-width: 1024px) calc(33.4vw - 30px), (min-width: 640px) calc(50vw - 30px), calc(75vw - 28px)"
         />
         : <div className="flex h-full items-center justify-center bg-brand-navy"><ShoppingBag aria-hidden="true" className="h-24 w-24 text-white/30" strokeWidth={1} /></div>}
         <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/60 via-brand-navy/10 to-transparent" />
@@ -48,7 +50,7 @@ function SegmentCard({ name, slug, count, image }: SegmentCardData) {
             <ArrowRight className="h-3.5 w-3.5" />
           </span>
         </div>
-      </motion.div>
+      </m.div>
     </Link>
   );
 }

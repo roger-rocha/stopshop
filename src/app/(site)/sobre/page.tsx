@@ -76,7 +76,8 @@ export default async function SobrePage() {
                   src={aboutHero.image}
                   alt={aboutHero.alt}
                   fill
-                  priority
+                  loading="eager"
+                  fetchPriority="high"
                   sizes="(min-width: 1280px) 640px, (min-width: 1024px) 55vw, calc(100vw - 40px)"
                   className="object-cover object-[45%_center]"
                 />
@@ -130,6 +131,7 @@ export default async function SobrePage() {
             <InstitutionalVideo
               src="https://mayoqfpgidrxfis3.public.blob.vercel-storage.com/videos/video-insti.mp4"
               poster="https://mayoqfpgidrxfis3.public.blob.vercel-storage.com/videos/video-insti-poster.jpg"
+              posterSizes="(min-width: 1280px) 584px, (min-width: 1024px) 50vw, 100vw"
             />
             <p className="mt-4 text-sm text-text-secondary">
               Conheça de perto o lugar onde essas histórias se encontram.

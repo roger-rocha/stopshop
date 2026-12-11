@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { eventStatusLabel, type AgendaBanner } from "@/lib/events";
 import { cn } from "@/lib/utils";
@@ -17,12 +18,19 @@ interface AgendaSectionProps {
 export function AgendaSection({ events }: AgendaSectionProps) {
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  // Enquanto o primeiro banner não trocou, o fade de entrada é feito em CSS
+  // (roda antes da hidratação); as trocas seguintes usam o motion.
+  const [hasRotated, setHasRotated] = useState(false);
   const total = events.length;
 
-  const next = useCallback(() => setIndex((i) => (i + 1) % total), [total]);
+  const goTo = useCallback((update: (i: number) => number) => {
+    setHasRotated(true);
+    setIndex(update);
+  }, []);
+  const next = useCallback(() => goTo((i) => (i + 1) % total), [goTo, total]);
   const prev = useCallback(
-    () => setIndex((i) => (i - 1 + total) % total),
-    [total]
+    () => goTo((i) => (i - 1 + total) % total),
+    [goTo, total]
   );
 
   useEffect(() => {
@@ -37,14 +45,19 @@ export function AgendaSection({ events }: AgendaSectionProps) {
 
   const banner = (
     <>
-      <AnimatePresence mode="sync">
-        <motion.div
+      <AnimatePresence mode="sync" initial={false}>
+        <m.div
           key={event.id}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute inset-0"
+          className={cn(
+            "absolute inset-0",
+            // fill-mode backwards: ao terminar, o opacity volta a ser do motion (exit)
+            !hasRotated &&
+              "animate-[enter-fade_0.6s_cubic-bezier(0.16,1,0.3,1)_backwards]"
+          )}
         >
           <Image
             src={event.image}
@@ -53,7 +66,7 @@ export function AgendaSection({ events }: AgendaSectionProps) {
             className="object-cover"
             sizes="(max-width: 1024px) 100vw, 1280px"
           />
-        </motion.div>
+        </m.div>
       </AnimatePresence>
 
       {/* Scrim discreto para legibilidade dos chips */}
@@ -141,7 +154,7 @@ export function AgendaSection({ events }: AgendaSectionProps) {
               <button
                 key={e.id}
                 type="button"
-                onClick={() => setIndex(i)}
+                onClick={() => goTo(() => i)}
                 aria-label={`Ir para banner ${i + 1}: ${e.title}`}
                 aria-current={i === index}
                 className={cn(

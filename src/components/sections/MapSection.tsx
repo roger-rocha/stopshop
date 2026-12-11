@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import { MapPin, Navigation, Clock } from "lucide-react";
 import { AnimateOnScroll } from "@/components/motion/AnimateOnScroll";
@@ -19,6 +17,8 @@ export function MapSection() {
           fill
           className="object-cover object-center"
           sizes="100vw"
+          // Foto fica sob um overlay navy escuro: qualidade 60 não muda o visual.
+          quality={60}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[rgba(8,12,40,0.95)] via-[rgba(8,12,40,0.75)] to-[rgba(8,12,40,0.35)]" />
       </div>

@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { InstitutionalVideo } from "@/components/ui/InstitutionalVideo";
@@ -75,7 +73,9 @@ export function GallerySection({ images }: GallerySectionProps) {
                   alt={image.alt}
                   fill
                   className="object-cover transition-transform duration-500 will-change-transform group-hover:scale-105"
-                  sizes={i === 0 ? "50vw" : "25vw"}
+                  // Abaixo de lg a grade tem 2 colunas (cada foto ~50vw); no lg a primeira
+                  // ocupa 2 de 4 colunas e as demais 1.
+                  sizes={i === 0 ? "50vw" : "(min-width: 1024px) 25vw, 50vw"}
                 />
               </div>
             </StaggerItem>

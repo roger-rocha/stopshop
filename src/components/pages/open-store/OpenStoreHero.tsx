@@ -1,14 +1,9 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "motion/react";
 import { ArrowDown, Check } from "lucide-react";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { CounterAnimation } from "@/components/motion/CounterAnimation";
 import { cn } from "@/lib/utils";
 import { keyFigures } from "@/lib/data/open-store";
-
-const ease = [0.16, 1, 0.3, 1] as const;
 
 const highlights = [
   "Destino consolidado de compras no varejo",
@@ -24,7 +19,7 @@ export function OpenStoreHero() {
           src="/images/stopshop-hero.png"
           alt=""
           fill
-          priority
+          preload
           sizes="100vw"
           className="object-cover object-[center_60%]"
         />
@@ -33,28 +28,28 @@ export function OpenStoreHero() {
       </div>
 
       <div className="mx-auto grid max-w-7xl gap-14 px-5 pt-36 pb-20 sm:px-8 sm:pt-44 sm:pb-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:pb-28">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease }}
-        >
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-white/80 backdrop-blur">
+        {/*
+         * Entrada só em CSS (sem esperar a hidratação). Título e parágrafo animam
+         * apenas transform, para serem pintados — e contarem o LCP — no 1º frame.
+         */}
+        <div>
+          <p className="enter-fade-rise inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-white/80 backdrop-blur">
             <span className="h-1.5 w-1.5 rounded-full bg-brand-gold" />
             Abra sua loja
           </p>
 
-          <h1 className="mt-7 font-display text-[clamp(2.6rem,5.4vw,4.75rem)] font-bold leading-[1.02] tracking-[-0.01em] text-balance">
+          <h1 className="enter-rise mt-7 font-display text-[clamp(2.6rem,5.4vw,4.75rem)] font-bold leading-[1.02] tracking-[-0.01em] text-balance">
             Sua marca no ninho da moda de{" "}
             <span className="text-brand-gold">Brusque</span>.
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/78">
+          <p className="enter-rise mt-6 max-w-xl text-lg [--enter-delay:100ms] leading-relaxed text-white/78">
             Há 30 anos o Stop Shop reúne mais de 160 marcas e recebe diariamente
             compradores de todo o Brasil. Lojas, quiosques e espaços de mídia
             para quem quer crescer com a força de um shopping consolidado.
           </p>
 
-          <ul className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-x-6">
+          <ul className="enter-fade-rise mt-7 flex [--enter-delay:150ms] flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-x-6">
             {highlights.map((item) => (
               <li key={item} className="flex items-center gap-2 text-sm text-white/85">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-gold/20 text-brand-gold">
@@ -65,7 +60,7 @@ export function OpenStoreHero() {
             ))}
           </ul>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="enter-fade-rise mt-9 flex flex-col gap-3 [--enter-delay:200ms] sm:flex-row">
             <CTAButton href="#formulario" size="md" className="rounded-full px-7">
               Quero abrir uma loja
               <ArrowDown className="h-4 w-4" />
@@ -79,14 +74,9 @@ export function OpenStoreHero() {
               Ver formatos disponíveis
             </CTAButton>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.15, ease }}
-          className="lg:justify-self-end"
-        >
+        <div className="enter-fade-rise [--enter-delay:150ms] lg:justify-self-end">
           <div className="grid grid-cols-2 gap-3 sm:gap-4">
             {keyFigures.map((figure, index) => (
               <div
@@ -123,7 +113,7 @@ export function OpenStoreHero() {
               </div>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

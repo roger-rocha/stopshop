@@ -1,5 +1,3 @@
-"use client";
-
 import { AnimateOnScroll } from "@/components/motion/AnimateOnScroll";
 import { cn } from "@/lib/utils";
 

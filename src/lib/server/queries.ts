@@ -1,5 +1,6 @@
 import "server-only";
-import { openingScheduleSchema, shoppingDate } from "@/lib/opening-schedule";
+import { shoppingDate } from "@/lib/opening-schedule";
+import { openingScheduleSchema } from "@/lib/opening-schedule-schema";
 import { BRAND_LOGOS_KEY, brandLogosSchema, defaultBrandLogos } from "@/lib/brand-logos";
 import { aboutHeroSchema, type AboutHero } from "@/lib/validators";
 import { storeBelongsToSegment } from "@/lib/store-segments";

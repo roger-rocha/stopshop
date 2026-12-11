@@ -82,7 +82,8 @@ export default async function PostPage({ params }: PostPageProps) {
           src={post.image}
           alt={post.title}
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           className="object-cover"
           sizes="(max-width: 768px) 100vw, 768px"
         />

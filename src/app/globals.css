@@ -159,3 +159,76 @@ textarea {
     animation: none;
   }
 }
+
+/*
+ * Entrada sem JS para conteúdo acima da dobra.
+ * Título e imagem principal animam só transform (nunca opacity), para que o
+ * navegador os pinte — e conte o LCP — no primeiro frame, antes da hidratação.
+ * Elementos secundários podem usar .enter-fade-rise com --enter-delay.
+ * O bloco prefers-reduced-motion acima já zera a duração dessas animações.
+ */
+@keyframes enter-rise {
+  from {
+    transform: translateY(24px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes enter-fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes enter-zoom {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.enter-rise {
+  animation: enter-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0s) both;
+}
+
+.enter-fade-rise {
+  animation: enter-fade-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0s) both;
+}
+
+.enter-zoom {
+  animation: enter-zoom 6s linear both;
+}
+
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Troca de slides do banner: fade da camada nova + o mesmo zoom lento. */
+.enter-crossfade {
+  animation:
+    enter-fade 1.2s cubic-bezier(0.22, 1, 0.36, 1) both,
+    enter-zoom 6s linear both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter-rise,
+  .enter-fade-rise,
+  .enter-zoom,
+  .enter-crossfade {
+    animation-delay: 0s !important;
+  }
+}

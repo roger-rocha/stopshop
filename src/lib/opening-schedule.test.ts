@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { openingScheduleSchema, scheduleMonths, shoppingMonth, dateLabel, calendarWeeks, adjacentMonth } from "./opening-schedule";
+import { scheduleMonths, shoppingMonth, dateLabel, calendarWeeks, adjacentMonth } from "./opening-schedule";
+import { openingScheduleSchema } from "./opening-schedule-schema";
 
 const open = { date: "2026-10-12", label: "Feriado", closed: false, opens: "10:00", closes: "18:00" };
 

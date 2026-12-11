@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/session";
-import { getSitePublished } from "@/lib/server/site-visibility";
+import { getSitePublishedForProxy } from "@/lib/server/site-visibility";
 import { legacyIdRedirect } from "@/lib/legacy-redirects";
 
 function privateResponse(response: NextResponse) {
@@ -39,7 +39,7 @@ export async function proxy(req: NextRequest) {
     return privateResponse(NextResponse.redirect(url));
   }
 
-  if (await getSitePublished()) {
+  if (await getSitePublishedForProxy()) {
     return NextResponse.next();
   }
 

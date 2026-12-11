@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import { CalendarDays, Clock, ArrowUpRight, ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
 import { adjacentMonth, calendarWeeks, dateLabel, monthLabel, scheduleMonths, type OpeningDate, type OpeningSchedule } from "@/lib/opening-schedule";
 import { eventMonths, eventsOnDate, eventTimeLabel, type CalendarEvent } from "@/lib/event-calendar";
@@ -147,7 +148,7 @@ export function OpeningHoursStrip({ schedule, events, currentMonth, regularHours
             </div>
             <div id="calendar-day-details" role="region" aria-labelledby="calendar-day-title">
               <AnimatePresence initial={false} mode="wait">
-                <motion.div
+                <m.div
                   key={activeDate ?? month}
                   initial={{ opacity: 0, y: reducedMotion ? 0 : 6 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -170,7 +171,7 @@ export function OpeningHoursStrip({ schedule, events, currentMonth, regularHours
                       <p className={styles.hoursNote}>{activeEntry ? activeEntry.label || "Horário especial para esta data." : "Para domingos e feriados, confirme com nosso atendimento."}</p>
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </div>
             <p className={styles.footnote}>Os horários de funcionamento podem variar de acordo com a loja.</p>

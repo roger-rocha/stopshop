@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView, animate } from "motion/react";
 
 interface CounterAnimationProps {
   target: number;
@@ -11,6 +10,10 @@ interface CounterAnimationProps {
   className?: string;
 }
 
+// Sem motion: aparece no hero de /abra-uma-loja e não deve puxar a engine de
+// animação para o JavaScript inicial da página.
+const easeOut = (t: number) => 1 - (1 - t) ** 3;
+
 export function CounterAnimation({
   target,
   duration = 2,
@@ -19,20 +22,37 @@ export function CounterAnimation({
   className,
 }: CounterAnimationProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.5 });
   const [value, setValue] = useState(0);
 
   useEffect(() => {
-    if (!isInView) return;
+    const element = ref.current;
+    if (!element) return;
 
-    const controls = animate(0, target, {
-      duration,
-      ease: "easeOut",
-      onUpdate: (v) => setValue(Math.round(v)),
-    });
+    // Com movimento reduzido o número aparece direto no valor final.
+    const totalMs = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : duration * 1000;
 
-    return () => controls.stop();
-  }, [isInView, target, duration]);
+    let frame = 0;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        const start = performance.now();
+        const tick = (now: number) => {
+          const progress = totalMs === 0 ? 1 : Math.min((now - start) / totalMs, 1);
+          setValue(Math.round(easeOut(progress) * target));
+          if (progress < 1) frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+      },
+      { threshold: 0.5 }
+    );
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [target, duration]);
 
   return (
     <span ref={ref} className={className} aria-label={`${prefix}${target}${suffix}`}>

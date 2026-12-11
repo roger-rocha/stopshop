@@ -5,7 +5,7 @@ import { eq } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { requireSession } from "@/lib/auth";
 import { aboutHeroSchema, contactSettingsSchema, heroSettingsSchema } from "@/lib/validators";
-import { openingScheduleSchema } from "@/lib/opening-schedule";
+import { openingScheduleSchema } from "@/lib/opening-schedule-schema";
 import { SITE_VISIBILITY_KEY } from "@/lib/server/site-visibility";
 import { BRAND_LOGOS_KEY, brandLogosSchema } from "@/lib/brand-logos";
 

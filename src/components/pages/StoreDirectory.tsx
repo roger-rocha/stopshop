@@ -225,7 +225,7 @@ function StoreRow({ store }: { store: Store }) {
 
   return (
     <article className="group grid gap-4 py-6 sm:grid-cols-[minmax(0,180px)_minmax(0,1fr)_auto] sm:items-center sm:gap-7">
-      <StoreGallery store={store} preferLogo className="w-full max-w-[220px] shrink-0 rounded-[20px] border border-border-default bg-white sm:max-w-none" />
+      <StoreGallery store={store} preferLogo sizes="(min-width: 640px) 180px, 220px" className="w-full max-w-[220px] shrink-0 rounded-[20px] border border-border-default bg-white sm:max-w-none" />
 
       <div className="min-w-0">
         <h4 className="font-display text-xl font-bold text-text-primary">

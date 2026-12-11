@@ -3,6 +3,7 @@
 import { useActionState, useRef, useState } from "react";
 import Image from "next/image";
 import { upload } from "@vercel/blob/client";
+import { prepareImageForUpload } from "@/lib/client/compress-image";
 import { ChevronDown, ChevronUp, ImagePlus, Loader2, RotateCcw, Trash2 } from "lucide-react";
 import { saveBrandLogosAction, type SettingsState } from "@/lib/server/actions/settings";
 import { MAX_BRAND_LOGOS, type BrandLogo } from "@/lib/brand-logos";
@@ -63,7 +64,8 @@ export function BrandLogosForm({ brands, defaults }: { brands: BrandLogo[]; defa
     try {
       for (const file of selected) {
         setProgress(0);
-        const blob = await upload(`brands/${file.name}`, file, {
+        const prepared = await prepareImageForUpload(file, imageSpecs.brandLogo);
+        const blob = await upload(`brands/${prepared.name}`, prepared, {
           access: "public",
           handleUploadUrl: "/api/admin/upload",
           onUploadProgress: ({ percentage }) => setProgress(percentage),

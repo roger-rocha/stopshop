@@ -20,7 +20,7 @@ export default function MaintenancePage() {
           alt="Stop Shop"
           width={131}
           height={150}
-          priority
+          loading="eager"
           className="h-24 w-auto sm:h-28"
         />
 

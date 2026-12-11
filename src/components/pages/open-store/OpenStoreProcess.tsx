@@ -1,5 +1,3 @@
-"use client";
-
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { StaggerChildren, StaggerItem } from "@/components/motion/StaggerChildren";
 import { processSteps } from "@/lib/data/open-store";

@@ -3,7 +3,8 @@
 import { useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { X } from "lucide-react";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { StoreSearch } from "./StoreSearch";
@@ -66,7 +67,7 @@ export function MobileNav({ isOpen, onClose, links }: MobileNavProps) {
       {isOpen && (
         <>
           {/* Backdrop */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -76,7 +77,7 @@ export function MobileNav({ isOpen, onClose, links }: MobileNavProps) {
           />
 
           {/* Drawer */}
-          <motion.div
+          <m.div
             ref={drawerRef}
             role="dialog"
             aria-modal="true"
@@ -113,7 +114,7 @@ export function MobileNav({ isOpen, onClose, links }: MobileNavProps) {
 
               <div className="flex flex-col gap-1">
                 {links.map((link, i) => (
-                  <motion.div
+                  <m.div
                     key={link.href}
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -126,12 +127,12 @@ export function MobileNav({ isOpen, onClose, links }: MobileNavProps) {
                     >
                       {link.label}
                     </Link>
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
 
               {/* CTA contornado — mesmo item do final do menu desktop */}
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.1 + links.length * 0.04 }}
@@ -144,10 +145,10 @@ export function MobileNav({ isOpen, onClose, links }: MobileNavProps) {
                 >
                   {siteNavCta.label}
                 </Link>
-              </motion.div>
+              </m.div>
 
               {/* CTA */}
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
@@ -162,10 +163,10 @@ export function MobileNav({ isOpen, onClose, links }: MobileNavProps) {
                 >
                   Fale pelo WhatsApp
                 </CTAButton>
-              </motion.div>
+              </m.div>
 
               {/* Contact info */}
-              <motion.div
+              <m.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5 }}
@@ -177,9 +178,9 @@ export function MobileNav({ isOpen, onClose, links }: MobileNavProps) {
                 <p className="mt-1 text-sm text-text-muted">
                   {siteContact.email}
                 </p>
-              </motion.div>
+              </m.div>
             </nav>
-          </motion.div>
+          </m.div>
         </>
       )}
     </AnimatePresence>

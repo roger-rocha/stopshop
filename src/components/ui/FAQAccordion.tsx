@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { Plus, Minus } from "lucide-react";
 import type { FAQItem } from "@/lib/data/faq";
 
@@ -44,7 +45,7 @@ export function FAQAccordion({ items }: FAQAccordionProps) {
 
             <AnimatePresence initial={false}>
               {isOpen && (
-                <motion.div
+                <m.div
                   id={panelId}
                   role="region"
                   aria-labelledby={triggerId}
@@ -59,7 +60,7 @@ export function FAQAccordion({ items }: FAQAccordionProps) {
                       {item.answer}
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>

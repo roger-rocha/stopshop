@@ -1,7 +1,4 @@
-"use client";
-
 import type { ReactNode } from "react";
-import { AnimateOnScroll } from "@/components/motion/AnimateOnScroll";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { cn } from "@/lib/utils";
 
@@ -40,19 +37,25 @@ export function PageHero({
     >
       <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--color-brand-navy)/0.18,transparent)]" />
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end">
-        <AnimateOnScroll className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-coral">
+        {/*
+         * Entrada só em CSS: o h1 anima apenas transform (é candidato a LCP e
+         * precisa ser pintado no primeiro frame, sem esperar a hidratação).
+         * A descrição também usa só transform: no mobile ela pode ser o maior
+         * bloco de texto da dobra.
+         */}
+        <div className="max-w-3xl">
+          <p className="enter-fade-rise text-sm font-semibold uppercase tracking-[0.18em] text-brand-coral">
             {eyebrow}
           </p>
-          <h1 className="mt-5 font-display text-[clamp(2.6rem,5vw,4.5rem)] font-bold leading-[1.05] text-text-primary">
+          <h1 className="enter-rise mt-5 font-display text-[clamp(2.6rem,5vw,4.5rem)] font-bold leading-[1.05] text-text-primary">
             {title}
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-text-secondary">
+          <p className="enter-rise mt-5 max-w-2xl text-lg [--enter-delay:100ms] leading-relaxed text-text-secondary">
             {description}
           </p>
 
           {actions.length > 0 && (
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="enter-fade-rise mt-8 flex flex-col gap-3 [--enter-delay:250ms] sm:flex-row">
               {actions.map((action) => (
                 <CTAButton
                   key={action.href}
@@ -67,10 +70,10 @@ export function PageHero({
               ))}
             </div>
           )}
-        </AnimateOnScroll>
+        </div>
 
         {(stats.length > 0 || children) && (
-          <AnimateOnScroll className="rounded-[28px] border border-border-default bg-white p-6 shadow-card sm:p-8">
+          <div className="enter-fade-rise rounded-[28px] [--enter-delay:200ms] border border-border-default bg-white p-6 shadow-card sm:p-8">
             {children}
             {stats.length > 0 && (
               <div className="grid gap-5 sm:grid-cols-3 lg:grid-cols-1">
@@ -85,7 +88,7 @@ export function PageHero({
                 ))}
               </div>
             )}
-          </AnimateOnScroll>
+          </div>
         )}
       </div>
     </section>

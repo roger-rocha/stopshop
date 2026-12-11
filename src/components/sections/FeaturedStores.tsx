@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { StoreCard } from "@/components/ui/StoreCard";
 import { StaggerChildren, StaggerItem } from "@/components/motion/StaggerChildren";
@@ -39,7 +39,7 @@ export function FeaturedStores({ stores }: FeaturedStoresProps) {
           ))}
         </StaggerChildren>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -52,7 +52,7 @@ export function FeaturedStores({ stores }: FeaturedStoresProps) {
             Ver todas as lojas
             <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
           </Link>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

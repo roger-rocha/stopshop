@@ -1,26 +1,36 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { usePathname } from "next/navigation";
-import { useScroll, useMotionValueEvent } from "motion/react";
 import { Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { MobileNav } from "./MobileNav";
 import { StoreSearch } from "./StoreSearch";
 import { siteNavCta, siteNavigation } from "@/lib/site";
+
+// O drawer mobile (e o motion que ele usa) fica fora do bundle inicial: ele
+// começa fechado, então não precisa estar no primeiro paint. O botão de menu
+// continua sendo renderizado normalmente aqui no Navbar.
+const MobileNav = dynamic(
+  () => import("./MobileNav").then((mod) => mod.MobileNav),
+  { ssr: false }
+);
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const { scrollY } = useScroll();
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setIsScrolled(latest > 80);
-  });
+  useEffect(() => {
+    // Lê a posição já no mount, para recarregar no meio da página funcionar.
+    const update = () => setIsScrolled(window.scrollY > 80);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   const useSolidStyle = !isHome || isScrolled;
   const navLinks = siteNavigation;

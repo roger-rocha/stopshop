@@ -1,5 +1,3 @@
-"use client";
-
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { SectionBackground } from "@/components/ui/SectionBackground";

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { cn } from "@/lib/utils";
 
 interface SegmentPillProps {
@@ -19,7 +19,7 @@ export function SegmentPill({
   className,
 }: SegmentPillProps) {
   return (
-    <motion.button
+    <m.button
       onClick={onClick}
       whileTap={{ scale: 0.95 }}
       aria-pressed={active}
@@ -31,8 +31,10 @@ export function SegmentPill({
         className
       )}
     >
+      {/* layoutId exige domMax; com o domAnimation do MotionProvider o fundo
+          apenas troca de lugar, sem deslizar. Componente sem uso no momento. */}
       {active && (
-        <motion.div
+        <m.div
           layoutId="segment-pill-bg"
           className="absolute inset-0 rounded-pill"
           style={{ backgroundColor: color }}
@@ -40,6 +42,6 @@ export function SegmentPill({
         />
       )}
       <span className="relative z-10">{name}</span>
-    </motion.button>
+    </m.button>
   );
 }

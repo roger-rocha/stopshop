@@ -1,5 +1,3 @@
-"use client";
-
 import { AnimateOnScroll } from "@/components/motion/AnimateOnScroll";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { openStoreFaq } from "@/lib/data/open-store";

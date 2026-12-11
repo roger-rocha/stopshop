@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import Link from "next/link";
 import { sendContactMessageAction } from "@/lib/server/actions/contact";
-import { contactDepartments, type ContactFormState } from "@/lib/contact-form";
+import { contactDepartments, type ContactFormState } from "@/lib/contact-form-options";
 
 const initial: ContactFormState = { status: "idle" };
 

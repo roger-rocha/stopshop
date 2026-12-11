@@ -1,6 +1,8 @@
 "use client";
 
-import { motion, type Variants, type Transition } from "motion/react";
+import type { Variants, Transition } from "motion/react";
+import * as m from "motion/react-m";
+import { MotionProvider } from "./MotionProvider";
 import { staggerContainer, fadeUp, easeOut } from "@/lib/animations";
 import type { ReactNode } from "react";
 
@@ -20,15 +22,17 @@ export function StaggerChildren({
   amount = 0.2,
 }: StaggerChildrenProps) {
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once, amount }}
-      variants={variants}
-      className={className}
-    >
-      {children}
-    </motion.div>
+    <MotionProvider>
+      <m.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once, amount }}
+        variants={variants}
+        className={className}
+      >
+        {children}
+      </m.div>
+    </MotionProvider>
   );
 }
 
@@ -46,8 +50,8 @@ export function StaggerItem({
   className,
 }: StaggerItemProps) {
   return (
-    <motion.div variants={variants} transition={transition} className={className}>
+    <m.div variants={variants} transition={transition} className={className}>
       {children}
-    </motion.div>
+    </m.div>
   );
 }

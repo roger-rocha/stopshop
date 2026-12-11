@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import type { BrandLogo as Brand } from "@/lib/brand-logos";
 
@@ -47,6 +45,9 @@ function BrandLogo({ brand }: { brand: Brand }) {
         alt={brand.name}
         width={400}
         height={96}
+        // Renderiza com 48px de altura e no máximo 200px de largura: sem isso o
+        // navegador baixaria a versão de 828px no celular.
+        sizes="200px"
         className="h-12 w-auto max-w-[200px] object-contain opacity-80 transition-opacity hover:opacity-100"
       />
     </div>

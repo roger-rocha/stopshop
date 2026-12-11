@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { upload } from "@vercel/blob/client";
+import { prepareImageForUpload } from "@/lib/client/compress-image";
 import { Check, Globe2, ImagePlus, Loader2, Upload, X } from "lucide-react";
 import { ACCEPTED_FORMATS_ERROR, ACCEPTED_IMAGE_TYPES, MAX_IMAGE_BYTES, type ImageSpec } from "@/lib/image-specs";
 import { ImageSpecHint } from "../_components/ImageSpecHint";
@@ -61,7 +62,9 @@ export function SeoImageField({ name, label, value, onChange, hint, spec, error:
     setError("");
     setProgress(0);
     try {
-      const result = await upload(`seo/${file.name}`, file, { access: "public", handleUploadUrl: "/api/admin/upload", onUploadProgress: ({ percentage }) => setProgress(percentage) });
+      // Reduz e otimiza antes do envio (JPEG para a imagem de compartilhamento); em caso de falha segue o original.
+      const prepared = await prepareImageForUpload(file, spec);
+      const result = await upload(`seo/${prepared.name}`, prepared, { access: "public", handleUploadUrl: "/api/admin/upload", onUploadProgress: ({ percentage }) => setProgress(percentage) });
       onChange(result.url);
     } catch {
       setError("Não foi possível enviar a imagem. Tente novamente ou informe uma URL.");

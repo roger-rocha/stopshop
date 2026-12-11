@@ -1,21 +1,11 @@
-import { z } from "zod";
+// Sem zod aqui: este módulo é importado por componentes client. O schema de
+// validação fica em opening-schedule-schema.ts (só servidor/admin).
 
-const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Informe um horário válido.");
-const date = z.iso.date("Informe uma data válida.");
+export type OpeningDate =
+  | { date: string; label: string; closed: true }
+  | { date: string; label: string; closed: false; opens: string; closes: string };
 
-const entrySchema = z.discriminatedUnion("closed", [
-  z.object({ date, label: z.string().trim().max(80), closed: z.literal(true) }),
-  z.object({ date, label: z.string().trim().max(80), closed: z.literal(false), opens: time, closes: time })
-    .refine((entry) => entry.closes > entry.opens, { message: "O fechamento deve ser depois da abertura.", path: ["closes"] }),
-]);
-
-export const openingScheduleSchema = z.object({
-  entries: z.array(entrySchema).max(366, "Cadastre até 366 datas.")
-    .refine((entries) => new Set(entries.map((entry) => entry.date)).size === entries.length, "Há datas repetidas na agenda."),
-});
-
-export type OpeningSchedule = z.infer<typeof openingScheduleSchema>;
-export type OpeningDate = OpeningSchedule["entries"][number];
+export type OpeningSchedule = { entries: OpeningDate[] };
 
 export function shoppingDate(now = new Date()) {
   const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now);
