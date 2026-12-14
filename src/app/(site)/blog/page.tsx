@@ -6,7 +6,12 @@ import { PageHero } from "@/components/ui/PageHero";
 import { getAllPosts } from "@/lib/server/queries";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return getSeoMetadata("/blog", "/blog");
+  const [metadata, posts] = await Promise.all([
+    getSeoMetadata("/blog", "/blog"),
+    getAllPosts({ onlyPublished: true }),
+  ]);
+  // An empty blog reads as a soft 404 to Google; keep it out of search until there are posts.
+  return posts.length > 0 ? metadata : { ...metadata, robots: { index: false, follow: true } };
 }
 
 const dateFormatter = new Intl.DateTimeFormat("pt-BR", {

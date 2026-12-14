@@ -64,6 +64,8 @@ export type SeoEntry = {
   defaults: SeoDefaults;
   settings: PageSeo;
   updatedAt?: number;
+  /** Published but without content yet (empty segment or blog): kept out of search until it has some. */
+  empty?: boolean;
 };
 
 export const DEFAULT_SEO_SETTINGS: SeoSettings = {
@@ -89,7 +91,7 @@ export const DEFAULT_PAGE_SEO: PageSeo = {
 
 export const STATIC_SEO_PAGES: Array<{ path: string; label: string } & SeoDefaults> = [
   { path: "/", label: "Página inicial", title: "", description: "" },
-  { path: "/sobre", label: "Sobre", title: "Sobre", description: "Conheça a história do Stop Shop, o ninho da moda de Brusque, com mais de 160 marcas de moda em um só lugar." },
+  { path: "/sobre", label: "Sobre", title: "Nossa história: 30 anos de moda em Brusque, SC", description: "Conheça a história do Stop Shop, o ninho da moda de Brusque, com mais de 160 marcas de moda em um só lugar." },
   { path: "/lojas", label: "Lojas", title: "Lojas", description: "Explore as lojas do Stop Shop, filtre por segmento e encontre marcas de moda, acessórios, alimentação e muito mais em Brusque." },
   { path: "/servicos", label: "Serviços", title: "Serviços", description: "Estacionamento, acessibilidade, praça de alimentação e demais comodidades disponíveis para quem visita o Stop Shop em Brusque, SC." },
   { path: "/abra-uma-loja", label: "Abra sua loja", title: "Abra sua loja no Stop Shop", description: "Lojas, quiosques e espaços de mídia no maior shopping de moda de Brusque, SC. Mais de 160 marcas, 30 anos de história e público comprador de todo o Brasil." },

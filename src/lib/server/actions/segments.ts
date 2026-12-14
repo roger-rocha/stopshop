@@ -32,6 +32,8 @@ function revalidateSegments() {
   revalidatePath("/admin/segments");
   revalidatePath("/admin/seo", "layout");
   revalidatePath("/sitemap.xml");
+  // The footer on every public page links to the segments.
+  revalidatePath("/", "layout");
   revalidatePath("/");
   revalidatePath("/lojas");
   revalidatePath("/segmentos", "layout");

@@ -19,9 +19,9 @@ const many = (sources: string[], destination: string) => sources.map((source) =>
  * which breaks store-name searches such as "Baby&H Store" or "Jabô".
  */
 export function legacyIdRedirect(pathname: string): string | null {
-  const category = pathname.match(/^\/lojas\/categoria(?:\/(\d+))?(?:\/.*)?$/);
+  const category = pathname.match(/^\/lojas\/categoria(?:\/(\d+))?(?:\/.*)?$/i);
   if (category) return (category[1] && LEGACY_CATEGORY_SEGMENTS[category[1]]) || "/lojas";
-  const store = pathname.match(/^\/loja(?:\/(\d+))?(?:\/.*)?$/);
+  const store = pathname.match(/^\/loja(?:\/(\d+))?(?:\/.*)?$/i);
   if (store) return (store[1] && LEGACY_STORE_DESTINATIONS[store[1]]) || "/lojas";
   return null;
 }
@@ -31,17 +31,19 @@ export function legacyRedirects(): LegacyRedirect[] {
     // Old home page variants.
     ...many(["/index", "/index.php", "/index.html", "/index2.htm", "/default.html", "/web", "/web/index.php", "/site"], "/"),
 
-    // Store directory: A–Z letter pages, "todas" and old PHP listings. Old store
-    // and category IDs are handled by legacyIdRedirect() in the proxy instead.
-    redirect("/lojas/:letter([a-zA-Z])", "/lojas"),
+    // Store directory: A–Z (and "0-9") letter pages, "todas" and old PHP listings.
+    // Old store and category IDs are handled by legacyIdRedirect() in the proxy instead.
+    redirect("/lojas/:letter([a-zA-Z0-9])", "/lojas"),
     ...many([
       "/lojas/todas", "/lojas/buscar_lojas.php", "/lojas.php", "/lojas.html", "/lojas-alfa.php", "/loja.php", "/loja-perfil.php",
       "/segmento.php", "/segmento-lista.php", "/resultBusca.php", "/index/buscar-lojas",
       "/web/lojas.php", "/web/loja.php", "/web/lojas_segmento.php", "/web/busca_lojas.php", "/catarina/:path*",
+      // Old store guide PDFs; the directory is their current equivalent.
+      "/pdf/GuiadeLojas.pdf", "/pdf/GuiadeCompras.pdf",
     ], "/lojas"),
 
     // Institutional pages.
-    ...many(["/stopshop", "/stopshop/sobre", "/stopshop.php", "/stopshop.htm", "/stopshop.html", "/sobre.php", "/institucional.php", "/historico.html", "/web/stopshop.php", "/stopshop/quem_somos.htm"], "/sobre"),
+    ...many(["/stopshop", "/stopshop/sobre", "/stopshop.php", "/stopshop.htm", "/stopshop.html", "/sobre.php", "/institucional.php", "/historico.html", "/web/stopshop.php", "/stopshop/quem_somos.htm", "/stopshop/publico.htm"], "/sobre"),
     ...many(["/stopshop/praca-alimentacao", "/alimentacao", "/stopshop/praca.htm"], "/segmentos/alimentacao"),
     ...many(["/stopshop/tendencias/:path*", "/noticias/:path*", "/noticias.php", "/noticia.php", "/exibe_noticia.php", "/web/noticias.php", "/web/noticia.php"], "/blog"),
     ...many(["/trabalhe-conosco/:path+", "/trabalhe-conosco.php", "/web/trabalhe_conosco.php"], "/trabalhe-conosco"),
@@ -61,7 +63,8 @@ export function legacyRedirects(): LegacyRedirect[] {
     redirect("/alim.php", "/segmentos/alimentacao"),
     redirect("/acess.php", "/segmentos/acessorios"),
     redirect("/bele.php", "/segmentos/beleza-e-bem-estar"),
-    ...many(["/farma.php", "/fac.php"], "/segmentos/servicos"),
+    redirect("/farma.php", "/segmentos/farmacia"),
+    redirect("/fac.php", "/segmentos/servicos"),
     ...many(["/intimo.php", "/intimo.htm"], "/lojas?q=lingerie"),
     ...many(["/guia.php", "/guias.php", "/web/guias.php", "/site/resultado_pesquisa.php", "/malha.php"], "/lojas"),
     ...many(["/lojistas.php"], "/abra-uma-loja"),

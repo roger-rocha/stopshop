@@ -30,3 +30,19 @@ test("config redirects are permanent 301s and never shadow a new page", () => {
     assert.equal(pages.includes(rule.source), false, rule.source);
   }
 });
+
+test("old store and category ID paths match regardless of case", () => {
+  assert.equal(legacyIdRedirect("/Loja/107"), "/lojas?q=Baby%26H+Store");
+  assert.equal(legacyIdRedirect("/LOJAS/CATEGORIA/1"), "/segmentos/moda-feminina");
+  assert.equal(legacyIdRedirect("/Lojas"), null);
+});
+
+test("specific legacy pages keep their closest current equivalent", () => {
+  const destination = (source: string) => legacyRedirects().find((rule) => rule.source === source)?.destination;
+  assert.equal(destination("/lojas/:letter([a-zA-Z0-9])"), "/lojas");
+  assert.equal(destination("/farma.php"), "/segmentos/farmacia");
+  assert.equal(destination("/fac.php"), "/segmentos/servicos");
+  assert.equal(destination("/pdf/GuiadeLojas.pdf"), "/lojas");
+  assert.equal(destination("/pdf/GuiadeCompras.pdf"), "/lojas");
+  assert.equal(destination("/stopshop/publico.htm"), "/sobre");
+});

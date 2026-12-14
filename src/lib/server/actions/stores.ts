@@ -38,6 +38,10 @@ function parseStoreForm(formData: FormData) {
 
 function revalidateStores() {
   revalidatePath("/admin/stores");
+  // Store counts decide which segments are indexed, listed in the sitemap and linked from the footer.
+  revalidatePath("/admin/seo", "layout");
+  revalidatePath("/sitemap.xml");
+  revalidatePath("/", "layout");
   revalidatePath("/");
   revalidatePath("/lojas");
   revalidatePath("/api/stores/search");

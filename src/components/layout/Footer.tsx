@@ -16,6 +16,7 @@ import type { ContactSettings } from "@/lib/validators";
 
 interface FooterProps {
   contact: ContactSettings;
+  segments: { name: string; slug: string }[];
 }
 
 // "Links rápidos" espelha o menu do topo, sem a Home, e termina no mesmo CTA.
@@ -31,7 +32,7 @@ const socialIcons: Record<string, ComponentType<{ className?: string }>> = {
   TikTok: TikTokIcon,
 };
 
-export function Footer({ contact }: FooterProps) {
+export function Footer({ contact, segments }: FooterProps) {
   return (
     <AnimateOnScroll>
       <footer className="border-t border-border-default bg-[linear-gradient(180deg,_var(--color-surface-elevated)_0%,_#ffffff_100%)] text-text-primary">
@@ -156,6 +157,24 @@ export function Footer({ contact }: FooterProps) {
               </div>
             </div>
           </div>
+
+          {segments.length > 0 && (
+            <nav aria-labelledby="footer-segments-title" className="mt-12 border-t border-border-default pt-8">
+              <h3 id="footer-segments-title" className="font-display text-lg font-bold">Segmentos</h3>
+              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-3">
+                {segments.map((segment) => (
+                  <li key={segment.slug}>
+                    <Link
+                      href={`/segmentos/${segment.slug}`}
+                      className="text-sm text-text-secondary transition-colors hover:text-brand-coral"
+                    >
+                      {segment.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
 
           <div className="mt-12 flex flex-col items-center gap-3 border-t border-border-default pt-8 text-center text-sm text-text-muted sm:flex-row sm:justify-between sm:text-left">
             <span>© {new Date().getFullYear()} Stop Shop — Brusque, Santa Catarina</span>

@@ -24,12 +24,14 @@ before(async () => {
   await db.run(sql`CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at INTEGER NOT NULL DEFAULT 0)`);
   await db.run(sql`CREATE TABLE posts (id INTEGER PRIMARY KEY, title TEXT NOT NULL, slug TEXT NOT NULL, excerpt TEXT NOT NULL, image TEXT NOT NULL, published INTEGER NOT NULL, updated_at INTEGER NOT NULL)`);
   await db.run(sql`CREATE TABLE segments (id INTEGER PRIMARY KEY, name TEXT NOT NULL, slug TEXT NOT NULL, image TEXT, updated_at INTEGER NOT NULL)`);
+  await db.run(sql`CREATE TABLE stores (id INTEGER PRIMARY KEY, name TEXT NOT NULL, segment TEXT NOT NULL, categories TEXT NOT NULL DEFAULT '[]')`);
 });
 
 beforeEach(async () => {
   await db.run(sql`DELETE FROM settings`);
   await db.run(sql`DELETE FROM posts`);
   await db.run(sql`DELETE FROM segments`);
+  await db.run(sql`DELETE FROM stores`);
 });
 
 after(async () => {
@@ -100,6 +102,7 @@ test("sitemap excludes drafts, noindex, opted-out and duplicate canonical pages 
 test("legacy invalid images on drafts, published posts and segments do not break the catalog or sitemap", async () => {
   await db.run(sql`INSERT INTO posts VALUES (1, 'Legado publicado', 'legado', 'Resumo', 'https://', 1, 1700000000), (2, 'Rascunho legado', 'rascunho-legado', 'Resumo', 'https://', 0, 1700000000)`);
   await db.run(sql`INSERT INTO segments (id, name, slug, image, updated_at) VALUES (1, 'Moda', 'moda', 'https://', 1700000000)`);
+  await db.run(sql`INSERT INTO stores (id, name, segment) VALUES (1, 'Loja Moda', 'moda')`);
   await setting(SEO_SETTINGS_KEY, { ...DEFAULT_SEO_SETTINGS, defaultImage: "/global.jpg" });
   const global = await seo.getSeoSettings();
   const catalog = await seo.getSeoEntries();
@@ -148,4 +151,24 @@ test("global noindex empties the sitemap but keeps crawlers able to read public 
   assert.deepEqual(crawlerRules.rules, { userAgent: "*", allow: "/", disallow: ["/admin", "/api/"] });
   await setting(SEO_SETTINGS_KEY, { ...DEFAULT_SEO_SETTINGS, siteUrl: "https://shopping.example" });
   assert.equal((await robots()).sitemap, "https://shopping.example/sitemap.xml");
+});
+
+test("segments without stores and an empty blog stay out of the sitemap; segments get a summary from their stores", async () => {
+  await db.run(sql`INSERT INTO segments (id, name, slug, updated_at) VALUES (1, 'Joalheria', 'joalheria', 1700000000), (2, 'Presentes e acessórios', 'acessorios', 1700000000)`);
+  await db.run(sql`INSERT INTO stores (id, name, segment, categories) VALUES (1, 'Moon', 'acessorios', '[]'), (2, 'Linda Lu', 'moda-feminina', '["Acessórios"]')`);
+  const catalog = await seo.getSeoEntries();
+  assert.equal(catalog.find((entry) => entry.key === "segment:1")?.empty, true);
+  assert.equal(catalog.find((entry) => entry.key === "segment:2")?.empty, false);
+  assert.equal(catalog.find((entry) => entry.key === "/blog")?.empty, true);
+  assert.equal(
+    catalog.find((entry) => entry.key === "segment:2")?.defaults.description,
+    "Presentes e acessórios no Stop Shop, em Brusque (SC): Linda Lu e Moon. São 2 lojas do segmento em um só lugar.",
+  );
+  let urls = (await sitemap()).map((entry) => entry.url);
+  assert.ok(urls.includes("https://www.stopshop.com.br/segmentos/acessorios"));
+  assert.equal(urls.includes("https://www.stopshop.com.br/segmentos/joalheria"), false);
+  assert.equal(urls.includes("https://www.stopshop.com.br/blog"), false);
+  await db.run(sql`INSERT INTO posts VALUES (1, 'Publicado', 'publicado', 'Resumo', '/post.jpg', 1, 1700000000)`);
+  urls = (await sitemap()).map((entry) => entry.url);
+  assert.ok(urls.includes("https://www.stopshop.com.br/blog"));
 });

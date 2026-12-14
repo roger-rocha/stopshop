@@ -334,3 +334,14 @@ export async function getJobOpeningById(id: number) {
     .limit(1);
   return row ?? null;
 }
+
+/** Name and slug of segments that have stores, for the site-wide footer links. */
+export async function getFooterSegments() {
+  const [segments, stores] = await Promise.all([
+    db.select({ name: schema.segments.name, slug: schema.segments.slug })
+      .from(schema.segments)
+      .orderBy(asc(schema.segments.position), asc(schema.segments.name)),
+    db.select({ segment: schema.stores.segment, categories: schema.stores.categories }).from(schema.stores),
+  ]);
+  return segments.filter((segment) => stores.some((store) => storeBelongsToSegment(store, segment)));
+}

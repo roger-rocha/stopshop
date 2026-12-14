@@ -11,7 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries = await getSeoEntries();
 
   return entries.flatMap((entry) => {
-    if (!entry.published) return [];
+    if (!entry.published || entry.empty) return [];
     const resolved = resolvePageSeo(seo, entry.settings, entry.defaults, entry.path);
     const url = new URL(entry.path, seo.siteUrl).href;
     if (
