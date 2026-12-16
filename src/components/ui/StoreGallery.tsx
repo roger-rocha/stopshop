@@ -3,17 +3,19 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Expand, Store, X } from "lucide-react";
-import { getStoreImages } from "@/lib/store-images";
+import { getStoreImages, storeImageAlt } from "@/lib/store-images";
 import { cn } from "@/lib/utils";
 
 type GalleryStore = { name: string; photo: string; storefront: string | null; photos?: string[] };
 
-export function StoreGallery({ store, preferLogo = false, className, sizes = "(max-width: 640px) 100vw, 33vw", children }: {
+export function StoreGallery({ store, preferLogo = false, className, sizes = "(max-width: 640px) 100vw, 33vw", eager = false, children }: {
   store: GalleryStore;
   preferLogo?: boolean;
   className?: string;
   /** Largura real da miniatura, para o navegador não baixar uma imagem maior que o necessário. */
   sizes?: string;
+  /** Para a imagem principal da página (acima da dobra): carrega sem lazy e com prioridade. */
+  eager?: boolean;
   children?: React.ReactNode;
 }) {
   const images = getStoreImages(store, preferLogo);
@@ -44,7 +46,7 @@ export function StoreGallery({ store, preferLogo = false, className, sizes = "(m
       {image ? (
         <>
           <button ref={trigger} type="button" onClick={() => setOpen(true)} aria-label={`Ampliar fotos de ${store.name}`} className="absolute inset-0 cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand-coral">
-            <Image src={image} alt={store.name} fill sizes={sizes} className={image === store.photo ? "object-contain p-5" : "object-cover"} />
+            <Image src={image} alt={storeImageAlt(store, image)} fill sizes={sizes} loading={eager ? "eager" : undefined} fetchPriority={eager ? "high" : undefined} className={image === store.photo ? "object-contain p-5" : "object-cover"} />
             <span className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-brand-navy/85 px-2.5 py-1.5 text-xs text-white"><Expand className="h-3.5 w-3.5" aria-hidden="true" />{images.length > 1 ? `${index + 1}/${images.length}` : "Ampliar"}</span>
           </button>
           {images.length > 1 && (
@@ -68,7 +70,7 @@ export function StoreGallery({ store, preferLogo = false, className, sizes = "(m
             <button type="button" onClick={() => setOpen(false)} aria-label="Fechar galeria" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-muted"><X className="h-5 w-5" /></button>
           </header>
           <div className="relative h-[min(65dvh,700px)] bg-surface-soft">
-            <Image src={image} alt={`${store.name} — foto ${index + 1} de ${images.length}`} fill sizes="(max-width: 1024px) 100vw, 1024px" className="object-contain" />
+            <Image src={image} alt={storeImageAlt(store, image)} fill sizes="(max-width: 1024px) 100vw, 1024px" className="object-contain" />
           </div>
           <footer className="flex items-center justify-center gap-5 px-4 py-3">
             <button type="button" disabled={images.length < 2} onClick={() => move(-1)} aria-label="Foto anterior" className="flex h-11 w-11 items-center justify-center rounded-full bg-surface-muted disabled:opacity-30"><ChevronLeft className="h-5 w-5" /></button>

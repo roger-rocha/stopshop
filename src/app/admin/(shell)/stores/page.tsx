@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Plus, Pencil } from "lucide-react";
 import { getAllSegments, getAllStores } from "@/lib/server/queries";
+import { storePath } from "@/lib/utils";
 import { PageHeader } from "../_components/PageHeader";
 
 export const dynamic = "force-dynamic";
@@ -51,7 +52,7 @@ export default async function StoresPage() {
                   <tr key={store.id} className="hover:bg-surface-soft/50">
                     <td className="px-5 py-3 font-medium text-text-primary">
                       {store.name}
-                      <span className="mt-0.5 block text-xs font-normal text-text-muted">/{store.slug}</span>
+                      <span className="mt-0.5 block text-xs font-normal text-text-muted">{storePath(store.slug)}</span>
                     </td>
                     <td className="hidden px-5 py-3 text-text-secondary sm:table-cell">
                       {segmentName.get(store.segment) ?? store.segment}

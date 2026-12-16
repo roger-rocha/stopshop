@@ -17,7 +17,9 @@ import {
   type SeoDefaults,
   type SeoEntry,
 } from "@/lib/seo";
+import { storeSeoDefaults } from "@/lib/store-page";
 import { segmentSummary, storeBelongsToSegment } from "@/lib/store-segments";
+import { storePath } from "@/lib/utils";
 import { getLegalPage } from "./queries";
 import { getReportingChannelRecord } from "./reporting-channel";
 
@@ -52,13 +54,13 @@ export async function getSeoMetadata(key: string, path: string, defaults?: SeoDe
   return buildSeoMetadata(settings, page, fallback, path, extra);
 }
 
-/** Stable entity IDs keep SEO overrides attached when a post or segment changes slug. */
+/** Stable entity IDs keep SEO overrides attached when a post, store or segment changes slug. */
 export const getSeoEntries = cache(async (): Promise<SeoEntry[]> => {
   const [rows, posts, segments, stores, privacy, cookies, reporting] = await Promise.all([
     db.select().from(schema.settings).where(like(schema.settings.key, "seo:%")),
     db.select({ id: schema.posts.id, title: schema.posts.title, slug: schema.posts.slug, excerpt: schema.posts.excerpt, image: schema.posts.image, published: schema.posts.published, updatedAt: schema.posts.updatedAt }).from(schema.posts).orderBy(schema.posts.title),
     db.select({ id: schema.segments.id, name: schema.segments.name, slug: schema.segments.slug, image: schema.segments.image, updatedAt: schema.segments.updatedAt }).from(schema.segments).orderBy(schema.segments.name),
-    db.select({ name: schema.stores.name, segment: schema.stores.segment, categories: schema.stores.categories }).from(schema.stores).orderBy(schema.stores.name),
+    db.select({ id: schema.stores.id, name: schema.stores.name, slug: schema.stores.slug, description: schema.stores.description, location: schema.stores.location, photo: schema.stores.photo, storefront: schema.stores.storefront, photos: schema.stores.photos, segment: schema.stores.segment, categories: schema.stores.categories, updatedAt: schema.stores.updatedAt }).from(schema.stores).orderBy(schema.stores.name),
     getLegalPage("politica-de-privacidade"),
     getLegalPage("politica-de-cookies"),
     getReportingChannelRecord(),
@@ -91,6 +93,10 @@ export const getSeoEntries = cache(async (): Promise<SeoEntry[]> => {
     ...posts.map((post) => entry({
       key: `post:${post.id}`, path: `/blog/${post.slug}`, label: post.title, group: "Blog", published: post.published,
       defaults: { title: post.title, description: post.excerpt, image: post.image }, updatedAt: post.updatedAt,
+    })),
+    ...stores.map((store) => entry({
+      key: `store:${store.id}`, path: storePath(store.slug), label: store.name.trim(), group: "Lojas", published: true,
+      defaults: storeSeoDefaults(store), updatedAt: store.updatedAt,
     })),
     ...segments.map((segment) => {
       const storeNames = stores.filter((store) => storeBelongsToSegment(store, segment)).map((store) => store.name);

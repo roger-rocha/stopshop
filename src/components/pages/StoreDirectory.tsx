@@ -1,12 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { StoreGallery } from "@/components/ui/StoreGallery";
 import { matchesStoreSearch, normalizeStoreSearch as normalize, isWholesaleSearch, retailSearchMessage } from "@/lib/store-search";
-import { Instagram, Search } from "lucide-react";
+import { ArrowRight, Instagram, Search } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { storeBelongsToSegment } from "@/lib/store-segments";
-import { cn, whatsappLink } from "@/lib/utils";
+import { cn, instagramLink, storePath, whatsappLink } from "@/lib/utils";
 import type { Segment, Store } from "@/db/schema";
 
 interface StoreDirectoryProps {
@@ -22,13 +23,6 @@ const OTHER_LETTER = "#";
 function initialLetter(name: string) {
   const first = normalize(name).charAt(0).toUpperCase();
   return /[A-Z]/.test(first) ? first : OTHER_LETTER;
-}
-
-function instagramUrl(handle: string | null) {
-  if (!handle) return null;
-  return handle.startsWith("http")
-    ? handle
-    : `https://instagram.com/${handle.replace(/^@/, "")}`;
 }
 
 export function StoreDirectory({
@@ -221,7 +215,7 @@ export function StoreDirectory({
 }
 
 function StoreRow({ store }: { store: Store }) {
-  const instagram = instagramUrl(store.instagram);
+  const instagram = instagramLink(store.instagram);
 
   return (
     <article className="group grid gap-4 py-6 sm:grid-cols-[minmax(0,180px)_minmax(0,1fr)_auto] sm:items-center sm:gap-7">
@@ -229,7 +223,9 @@ function StoreRow({ store }: { store: Store }) {
 
       <div className="min-w-0">
         <h4 className="font-display text-xl font-bold text-text-primary">
-          {store.name}
+          <Link href={storePath(store.slug)} prefetch={false} className="hover:text-brand-coral">
+            {store.name}
+          </Link>
         </h4>
         <p className="mt-0.5 text-sm text-text-muted">
           {store.categories[0] ?? ""}
@@ -243,6 +239,15 @@ function StoreRow({ store }: { store: Store }) {
           {store.location}
           {store.floor ? ` · ${store.floor}` : ""}
         </p>
+        <Link
+          href={storePath(store.slug)}
+          prefetch={false}
+          aria-label={`Ver página da loja ${store.name}`}
+          className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-coral hover:text-brand-coral-dark"
+        >
+          Ver página da loja
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
       </div>
 
       <div className="flex items-center gap-2 sm:justify-end">

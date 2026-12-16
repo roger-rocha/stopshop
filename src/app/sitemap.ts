@@ -23,7 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
 
     const changeFrequency = entry.path === "/" ? "weekly" : entry.group === "Blog" ? "yearly" : "monthly";
-    const priority = entry.path === "/" ? 1 : entry.group === "Blog" ? 0.5 : entry.group === "Segmentos" ? 0.6 : 0.7;
+    const priority = entry.path === "/" ? 1 : entry.group === "Blog" ? 0.5 : entry.group === "Segmentos" || entry.group === "Lojas" ? 0.6 : 0.7;
 
     return [{
       url,

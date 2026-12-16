@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { legacyIdRedirect, legacyRedirects } from "../src/lib/legacy-redirects";
+import { isLegacyStoreDestination, legacyIdRedirect, legacyRedirects } from "../src/lib/legacy-redirects";
 
-test("old store IDs go to the store search, closed stores to their segment, unknown IDs to /lojas", () => {
-  assert.equal(legacyIdRedirect("/loja/100"), "/lojas?q=Cacau+Show");
-  assert.equal(legacyIdRedirect("/loja/107"), "/lojas?q=Baby%26H+Store");
+test("old store IDs go to the store page, closed stores to their segment, unknown IDs to /lojas", () => {
+  assert.equal(legacyIdRedirect("/loja/100"), "/lojas/cacau-show");
+  assert.equal(legacyIdRedirect("/loja/107"), "/lojas/baby-h-store");
   assert.equal(legacyIdRedirect("/loja/94"), "/segmentos/jeans");
   assert.equal(legacyIdRedirect("/loja/999999"), "/lojas");
   assert.equal(legacyIdRedirect("/loja/Hiatto"), "/lojas");
@@ -18,7 +18,7 @@ test("old category IDs map to segments or searches", () => {
 });
 
 test("new routes are never treated as legacy", () => {
-  for (const path of ["/lojas", "/lojas/", "/segmentos/jeans", "/", "/lojasx"]) {
+  for (const path of ["/lojas", "/lojas/", "/lojas/milkymoo", "/lojas/categoria-nova", "/segmentos/jeans", "/", "/lojasx"]) {
     assert.equal(legacyIdRedirect(path), null, path);
   }
 });
@@ -32,7 +32,7 @@ test("config redirects are permanent 301s and never shadow a new page", () => {
 });
 
 test("old store and category ID paths match regardless of case", () => {
-  assert.equal(legacyIdRedirect("/Loja/107"), "/lojas?q=Baby%26H+Store");
+  assert.equal(legacyIdRedirect("/Loja/107"), "/lojas/baby-h-store");
   assert.equal(legacyIdRedirect("/LOJAS/CATEGORIA/1"), "/segmentos/moda-feminina");
   assert.equal(legacyIdRedirect("/Lojas"), null);
 });
@@ -45,4 +45,9 @@ test("specific legacy pages keep their closest current equivalent", () => {
   assert.equal(destination("/pdf/GuiadeLojas.pdf"), "/lojas");
   assert.equal(destination("/pdf/GuiadeCompras.pdf"), "/lojas");
   assert.equal(destination("/stopshop/publico.htm"), "/sobre");
+});
+
+test("only store pages that receive old URLs fall back to the directory when the store is gone", () => {
+  assert.equal(isLegacyStoreDestination("/lojas/cacau-show"), true);
+  assert.equal(isLegacyStoreDestination("/lojas/milkymoo"), false);
 });

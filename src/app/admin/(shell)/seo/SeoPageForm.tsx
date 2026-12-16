@@ -25,7 +25,7 @@ export function SeoPageForm({ entry, settings }: { entry: SeoEntry; settings: Se
   return (
     <form action={action} onReset={(event) => event.preventDefault()} onSubmit={(event) => { if (uploading) event.preventDefault(); }} className="space-y-6">
       <div className="rounded-xl bg-brand-navy/5 px-4 py-3 text-sm leading-relaxed text-text-secondary">Deixe um campo vazio para usar o conteúdo automático. A prévia já mostra o resultado com os padrões do site.</div>
-      <div className="grid items-start gap-7 xl:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid grid-cols-1 items-start gap-7 xl:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0 space-y-5">
           <Field label="Título para os buscadores" hint={entry.path === "/" ? "O título da página inicial não recebe o complemento do site." : `O formato ${settings.titleTemplate} será aplicado automaticamente.`} error={error("title")}><input name="title" value={values.title} onChange={(event) => set("title", event.target.value)} placeholder={defaultTitle} maxLength={200} className={inputCls} /><CharacterGuide value={preview.title} recommended={60} /></Field>
           <Field label="Descrição para os buscadores" error={error("description")}><textarea name="description" value={values.description} onChange={(event) => set("description", event.target.value)} placeholder={fallback.description} maxLength={500} rows={4} className={textareaCls} /><CharacterGuide value={preview.description} recommended={160} /></Field>

@@ -24,7 +24,7 @@ before(async () => {
   await db.run(sql`CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at INTEGER NOT NULL DEFAULT 0)`);
   await db.run(sql`CREATE TABLE posts (id INTEGER PRIMARY KEY, title TEXT NOT NULL, slug TEXT NOT NULL, excerpt TEXT NOT NULL, image TEXT NOT NULL, published INTEGER NOT NULL, updated_at INTEGER NOT NULL)`);
   await db.run(sql`CREATE TABLE segments (id INTEGER PRIMARY KEY, name TEXT NOT NULL, slug TEXT NOT NULL, image TEXT, updated_at INTEGER NOT NULL)`);
-  await db.run(sql`CREATE TABLE stores (id INTEGER PRIMARY KEY, name TEXT NOT NULL, segment TEXT NOT NULL, categories TEXT NOT NULL DEFAULT '[]')`);
+  await db.run(sql`CREATE TABLE stores (id INTEGER PRIMARY KEY, name TEXT NOT NULL, slug TEXT NOT NULL DEFAULT '', description TEXT NOT NULL DEFAULT '', location TEXT NOT NULL DEFAULT '', photo TEXT NOT NULL DEFAULT '', storefront TEXT, photos TEXT NOT NULL DEFAULT '[]', segment TEXT NOT NULL, categories TEXT NOT NULL DEFAULT '[]', updated_at INTEGER NOT NULL DEFAULT 0)`);
 });
 
 beforeEach(async () => {
@@ -171,4 +171,31 @@ test("segments without stores and an empty blog stay out of the sitemap; segment
   await db.run(sql`INSERT INTO posts VALUES (1, 'Publicado', 'publicado', 'Resumo', '/post.jpg', 1, 1700000000)`);
   urls = (await sitemap()).map((entry) => entry.url);
   assert.ok(urls.includes("https://www.stopshop.com.br/blog"));
+});
+
+test("every store gets its own SEO entry and sitemap URL, with individual overrides that survive slug changes", async () => {
+  await db.run(sql`INSERT INTO stores (id, name, slug, description, storefront, segment, updated_at) VALUES
+    (104, 'MilkyMoo', 'milky', 'Milkshakes cremosos.', '/fachada.jpg', 'alimentacao', 1700000000),
+    (2, 'Loja Oculta', 'loja-oculta', 'Descrição.', NULL, 'jeans', 1700000000),
+    (3, 'Fora do Sitemap', 'fora-do-sitemap', 'Descrição.', NULL, 'jeans', 1700000000)`);
+  await setting(`${SEO_PAGE_PREFIX}store:104`, { ...DEFAULT_PAGE_SEO, title: "Milkshake em Brusque" }, 1_750_000_000);
+  await setting(`${SEO_PAGE_PREFIX}store:2`, { ...DEFAULT_PAGE_SEO, indexable: false });
+  await setting(`${SEO_PAGE_PREFIX}store:3`, { ...DEFAULT_PAGE_SEO, includeInSitemap: false });
+  await db.run(sql`UPDATE stores SET slug = 'milkymoo' WHERE id = 104`);
+
+  const entry = (await seo.getSeoEntries()).find((item) => item.key === "store:104");
+  assert.ok(entry);
+  assert.equal(entry.group, "Lojas");
+  assert.equal(entry.path, "/lojas/milkymoo");
+  const metadata = await seo.getSeoMetadata(entry.key, entry.path, entry.defaults);
+  assert.deepEqual(metadata.title, { absolute: "Milkshake em Brusque | Stop Shop" });
+  assert.equal(metadata.description, "MilkyMoo no Stop Shop, em Brusque (SC). Milkshakes cremosos.");
+  assert.deepEqual(metadata.alternates, { canonical: "https://www.stopshop.com.br/lojas/milkymoo" });
+  assert.deepEqual(metadata.openGraph?.images, [{ url: "https://www.stopshop.com.br/fachada.jpg", alt: "Fachada da loja MilkyMoo no Stop Shop, em Brusque" }]);
+  assert.deepEqual((await seo.getSeoMetadata("store:2", "/lojas/loja-oculta", entry.defaults)).robots, { index: false, follow: true });
+
+  const rows = await sitemap();
+  const listed = rows.map((row) => new URL(row.url).pathname).filter((path) => path.startsWith("/lojas/"));
+  assert.deepEqual(listed, ["/lojas/milkymoo"]);
+  assert.equal(rows.find((row) => row.url.endsWith("/milkymoo"))?.lastModified?.toString(), new Date(1_750_000_000_000).toString());
 });

@@ -15,8 +15,8 @@ const many = (sources: string[], destination: string) => sources.map((source) =>
 
 /**
  * Old /loja/{id} and /lojas/categoria/{id} pages. These run in the proxy rather
- * than next.config.ts because config redirects decode the destination query,
- * which breaks store-name searches such as "Baby&H Store" or "Jabô".
+ * than next.config.ts because config redirects decode the destination query
+ * (some closed stores and old categories go to a search in /lojas?q=…).
  */
 export function legacyIdRedirect(pathname: string): string | null {
   const category = pathname.match(/^\/lojas\/categoria(?:\/(\d+))?(?:\/.*)?$/i);
@@ -24,6 +24,11 @@ export function legacyIdRedirect(pathname: string): string | null {
   const store = pathname.match(/^\/loja(?:\/(\d+))?(?:\/.*)?$/i);
   if (store) return (store[1] && LEGACY_STORE_DESTINATIONS[store[1]]) || "/lojas";
   return null;
+}
+
+/** Whether an old /loja/{id} URL redirects to this store page. */
+export function isLegacyStoreDestination(pathname: string) {
+  return Object.values(LEGACY_STORE_DESTINATIONS).includes(pathname);
 }
 
 export function legacyRedirects(): LegacyRedirect[] {

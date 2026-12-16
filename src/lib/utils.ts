@@ -18,12 +18,31 @@ export function formatPhone(phone: string): string {
 
 export function whatsappLink(phone: string, message?: string): string {
   const digits = phone.replace(/\D/g, "");
-  const full = digits.startsWith("55") ? digits : `55${digits}`;
+  // Com 10 ou 11 dígitos, "55" é o DDD (interior do RS), não o código do país.
+  const full = digits.length > 11 && digits.startsWith("55") ? digits : `55${digits}`;
   const url = `https://wa.me/${full}`;
   if (message) {
     return `${url}?text=${encodeURIComponent(message)}`;
   }
   return url;
+}
+
+/** Endereço da página pública de uma loja. */
+export const storePath = (slug: string) => `/lojas/${slug}`;
+
+/** Telefone brasileiro em formato internacional (+55…), ou null se não tiver DDD e número. */
+export function phoneE164(phone: string | null): string | null {
+  const digits = (phone ?? "").replace(/\D/g, "").replace(/^0+/, "");
+  const national = digits.length > 11 && digits.startsWith("55") ? digits.slice(2) : digits;
+  if (!/^\d{10,11}$/.test(national)) return null;
+  // Celulares cadastrados no formato antigo, de 8 dígitos, recebem o nono dígito, hoje obrigatório.
+  return `+55${national.replace(/^(\d{2})([6-9]\d{7})$/, (_, area, number) => `${area}9${number}`)}`;
+}
+
+/** Aceita o usuário (com ou sem @) ou a URL completa do perfil. */
+export function instagramLink(handle: string | null): string | null {
+  if (!handle) return null;
+  return handle.startsWith("http") ? handle : `https://instagram.com/${handle.replace(/^@/, "")}`;
 }
 
 /**

@@ -52,6 +52,8 @@ export const imageSpecs = {
     note: "Nos cards é cortada para 4:3; mantenha a fachada e o letreiro no centro.",
     maxWidth: 1600,
     maxHeight: 1600,
+    // A fachada também é a imagem de compartilhamento da página da loja; JPEG pelo mesmo motivo de shareImage.
+    outputType: "image/jpeg",
   },
   storePhotos: {
     size: "1600 × 1200 px (4:3), horizontal",
