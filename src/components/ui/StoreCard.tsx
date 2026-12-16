@@ -1,7 +1,8 @@
+import Link from "next/link";
 import { StoreGallery } from "./StoreGallery";
-import { Phone, Instagram } from "lucide-react";
+import { ArrowRight, Phone, Instagram } from "lucide-react";
 import { WhatsAppIcon } from "./WhatsAppIcon";
-import { cn, whatsappLink } from "@/lib/utils";
+import { cn, instagramLink, phoneE164, storePath, whatsappLink } from "@/lib/utils";
 import type { Store } from "@/db/schema";
 
 interface StoreCardProps {
@@ -11,11 +12,7 @@ interface StoreCardProps {
 
 export function StoreCard({ store, className }: StoreCardProps) {
   const segmentLabel = store.categories[0];
-  const instagramUrl = store.instagram
-    ? store.instagram.startsWith("http")
-      ? store.instagram
-      : `https://instagram.com/${store.instagram.replace(/^@/, "")}`
-    : undefined;
+  const instagramUrl = instagramLink(store.instagram);
 
   return (
     <article className={cn("group flex h-full flex-col", className)}>
@@ -31,7 +28,9 @@ export function StoreCard({ store, className }: StoreCardProps) {
       {/* Info */}
       <div className="mt-3 flex flex-1 flex-col">
         <h3 className="font-display text-base font-bold text-text-primary">
-          {store.name}
+          <Link href={storePath(store.slug)} prefetch={false} className="hover:text-brand-coral">
+            {store.name}
+          </Link>
         </h3>
         <p className="mt-0.5 text-sm text-text-secondary">
           {store.categories.slice(0, 2).join(" · ")}
@@ -42,7 +41,7 @@ export function StoreCard({ store, className }: StoreCardProps) {
         <div className="mt-auto flex items-center gap-2 pt-3">
           {store.phone && (
             <a
-              href={`tel:${store.phone}`}
+              href={`tel:${phoneE164(store.phone) ?? store.phone}`}
               className="flex h-9 w-9 items-center justify-center rounded-full bg-surface-elevated text-text-secondary transition-colors hover:bg-brand-navy hover:text-white"
               aria-label={`Ligar para ${store.name}`}
             >
@@ -74,6 +73,15 @@ export function StoreCard({ store, className }: StoreCardProps) {
               <Instagram className="h-3.5 w-3.5" />
             </a>
           )}
+          <Link
+            href={storePath(store.slug)}
+            prefetch={false}
+            aria-label={`Ver loja ${store.name}`}
+            className="ml-auto inline-flex min-h-9 items-center gap-1 text-sm font-semibold text-brand-coral hover:text-brand-coral-dark"
+          >
+            Ver loja
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </article>

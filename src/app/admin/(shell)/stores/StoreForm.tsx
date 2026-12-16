@@ -44,7 +44,7 @@ export function StoreForm({ segments, store }: StoreFormProps) {
         </Field>
         <Field
           label="Slug"
-          hint="Opcional: se ficar em branco, é gerado pelo nome (ex.: Éfata Plus → efata-plus)"
+          hint={store ? "Define o endereço da página da loja (/lojas/slug). Ao mudar, links já divulgados deixam de funcionar." : "Endereço da página da loja (/lojas/slug). Se ficar em branco, é gerado pelo nome (ex.: Éfata Plus → efata-plus)"}
           error={errors.slug?.[0]}
         >
           <input
@@ -102,7 +102,7 @@ export function StoreForm({ segments, store }: StoreFormProps) {
         <ImageUpload
           name="storefront"
           label="Foto da fachada"
-          hint="Imagem principal do card da loja"
+          hint="Imagem principal do card, da página da loja e dos links compartilhados"
           spec={imageSpecs.storefront}
           defaultValue={store?.storefront}
           folder="stores"
@@ -115,7 +115,7 @@ export function StoreForm({ segments, store }: StoreFormProps) {
 
       <Field
         label="Descrição"
-        hint="Texto informativo sobre a loja, exibido abaixo do nome no guia de lojas (2 a 3 linhas)"
+        hint="Texto informativo sobre a loja, exibido no guia e na página da loja. Também vira a descrição automática nas buscas"
         error={errors.description?.[0]}
       >
         <textarea

@@ -15,7 +15,7 @@ export function SeoPageList({ entries, indexable }: { entries: SeoEntry[]; index
     <div>
       <div className="mb-5 flex flex-col gap-3 sm:flex-row">
         <label className="relative flex-1"><span className="sr-only">Buscar página</span><Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-text-muted" aria-hidden="true" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar pelo nome ou endereço…" className={`${inputCls} min-h-11 pl-9`} /></label>
-        <label><span className="sr-only">Tipo de página</span><select value={group} onChange={(event) => setGroup(event.target.value)} className={`${inputCls} min-h-11 sm:w-44`}><option value="">Todos os tipos</option><option>Páginas</option><option>Blog</option><option>Segmentos</option></select></label>
+        <label><span className="sr-only">Tipo de página</span><select value={group} onChange={(event) => setGroup(event.target.value)} className={`${inputCls} min-h-11 sm:w-44`}><option value="">Todos os tipos</option><option>Páginas</option><option>Lojas</option><option>Segmentos</option><option>Blog</option></select></label>
       </div>
       <p aria-live="polite" className="mb-3 text-xs text-text-muted">{filtered.length} {filtered.length === 1 ? "página encontrada" : "páginas encontradas"}</p>
       <ul className="divide-y divide-border-default">

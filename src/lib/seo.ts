@@ -5,7 +5,7 @@ import { siteSocialLinks } from "./site";
 export const SEO_SETTINGS_KEY = "seo:global";
 export const SEO_PAGE_PREFIX = "seo:page:";
 
-function isWebUrl(value: string, relative = false) {
+export function isWebUrl(value: string, relative = false) {
   if (/[\s\\]/.test(value) || value.startsWith("//")) return false;
   if (!relative && !/^https?:\/\//i.test(value)) return false;
   if (relative && !value.startsWith("/") && !/^https?:\/\//i.test(value)) return false;
@@ -54,12 +54,12 @@ export const pageSeoSchema = z.object({
 
 export type SeoSettings = z.infer<typeof seoSettingsSchema>;
 export type PageSeo = z.infer<typeof pageSeoSchema>;
-export type SeoDefaults = { title: string; description: string; image?: string };
+export type SeoDefaults = { title: string; description: string; image?: string; imageAlt?: string };
 export type SeoEntry = {
   key: string;
   path: string;
   label: string;
-  group: "Páginas" | "Blog" | "Segmentos";
+  group: "Páginas" | "Lojas" | "Segmentos" | "Blog";
   published: boolean;
   defaults: SeoDefaults;
   settings: PageSeo;
@@ -114,13 +114,14 @@ export function resolvePageSeo(settings: SeoSettings, page: PageSeo, defaults: S
   // Content images predate SEO validation; a malformed legacy image must not
   // break page metadata, the editor, or the sitemap.
   const image = [page.image, defaults.image, settings.defaultImage].find((value) => value && isWebUrl(value, true));
+  const contentImageAlt = (image === defaults.image && defaults.imageAlt) || rawTitle;
   const canonical = new URL(page.canonical || path, settings.siteUrl).href;
   const indexable = settings.indexable && page.indexable;
   return {
     title: path === "/" ? rawTitle : formatSeoTitle(rawTitle, settings),
     description: page.description || (path === "/" ? settings.defaultDescription : defaults.description) || settings.defaultDescription,
     image: image ? new URL(image, settings.siteUrl).href : "",
-    imageAlt: page.imageAlt || (image && (image === page.image || image === defaults.image) ? rawTitle : settings.defaultImageAlt) || rawTitle,
+    imageAlt: page.imageAlt || (image && (image === page.image || image === defaults.image) ? contentImageAlt : settings.defaultImageAlt) || rawTitle,
     canonical,
     indexable,
     includeInSitemap: indexable && page.includeInSitemap && canonical === new URL(path, settings.siteUrl).href,

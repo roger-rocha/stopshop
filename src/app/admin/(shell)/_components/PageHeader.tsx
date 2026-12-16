@@ -28,7 +28,7 @@ export function PageHeader({ title, description, backHref, action }: PageHeaderP
           <p className="mt-1 text-sm text-text-secondary">{description}</p>
         )}
       </div>
-      {action && <div className="shrink-0">{action}</div>}
+      {action && <div className="max-w-full shrink-0">{action}</div>}
     </div>
   );
 }

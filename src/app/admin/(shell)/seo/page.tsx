@@ -17,7 +17,7 @@ export default async function SeoPage() {
       <PageHeader title="SEO do site" description="Cuide de como o Stop Shop aparece nas buscas e ao compartilhar um link." action={<a href="#paginas" className="inline-flex min-h-11 items-center gap-2 rounded-button border border-border-default bg-white px-4 text-xs font-medium text-brand-navy transition-colors hover:bg-surface-soft"><FileSearch className="h-4 w-4" aria-hidden="true" />Editar por página</a>} />
       {!published && <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-relaxed text-amber-950"><p className="font-medium">O site está em modo de construção</p><p className="mt-1">Você pode preparar o SEO agora. A indexação pública continua bloqueada até publicar o site em <Link href="/admin/settings" className="font-medium underline underline-offset-4">Configurações</Link>.</p></div>}
       <div className="mb-8 grid gap-3 sm:grid-cols-3">
-        <Summary icon={FileSearch} label="Páginas gerenciadas" value={String(entries.length)} detail="Inclui posts e segmentos" />
+        <Summary icon={FileSearch} label="Páginas gerenciadas" value={String(entries.length)} detail="Inclui lojas, segmentos e posts" />
         <Summary icon={ScanSearch} label="SEO personalizado" value={String(customized)} detail="As demais usam o conteúdo automático" />
         <Summary icon={Globe2} label="Indexação pública" value={!published ? "Em construção" : settings.indexable ? "Permitida" : "Desativada"} detail="Cada página também tem seu controle" />
       </div>
@@ -26,7 +26,7 @@ export default async function SeoPage() {
         <SeoSettingsForm settings={settings} />
       </section>
       <section id="paginas" className="mt-8 scroll-mt-6 rounded-[20px] border border-border-default bg-white p-5 shadow-card sm:p-7">
-        <header className="mb-6"><h2 className="font-display text-xl font-bold">SEO por página</h2><p className="mt-1 text-sm text-text-secondary">Personalize os resultados das páginas, posts e segmentos em um só lugar.</p></header>
+        <header className="mb-6"><h2 className="font-display text-xl font-bold">SEO por página</h2><p className="mt-1 text-sm text-text-secondary">Personalize os resultados das páginas, lojas, segmentos e posts em um só lugar.</p></header>
         <SeoPageList entries={entries} indexable={settings.indexable} />
       </section>
       <section className="mt-8 rounded-2xl bg-surface-soft p-5 sm:p-6">
